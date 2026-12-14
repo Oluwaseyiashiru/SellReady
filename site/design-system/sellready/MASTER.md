@@ -6,25 +6,27 @@ Made with the ui-ux-pro-max rules. Pages may override this in `pages/<page>.md`.
 One-page marketing tool: header (logo, nav, Star on GitHub) -> hero with one primary action -> what you get -> the generator (form, then two ways to run it) -> use it in your own AI (tabs) -> prompts to try -> truth promise -> WhatsApp help -> footer.
 
 ## Style
-Warm editorial minimal. Flat surfaces, 1px borders, soft shadow only on the generator card. Radius 14px cards, 10px inputs, 999px pills. One primary action per section.
+Business Play Ltd brand (also used by BusinessSense): red, white and black. Clean, bold and flat: white ground, black text, brand red for actions and key marks, 1px grey borders, soft shadow only on the generator card. The Business Play "B" mark is the logo and favicon; the red "businessplay LTD" wordmark sits in the footer. One primary action per section.
 
 ## Colour tokens (light / dark)
 | Token | Light | Dark |
 |---|---|---|
-| bg | #FAF8F3 | #0E1411 |
-| surface | #FFFFFF | #151D19 |
-| surface-2 | #F2EFE7 | #1C2621 |
-| text | #17201B | #EAF0EC |
-| muted | #4E5A53 | #A7B4AC |
-| border | #DDD8CC | #2C3A33 |
-| primary | #0A6B4B | #46C995 |
-| on-primary | #FFFFFF | #052117 |
-| primary-soft | #E3F1EA | #173528 |
-| accent (decoration, dark text on it) | #E8A317 | #F2B84B |
-| error | #B42318 | #F97066 |
+| bg | #FFFFFF | #0B0B0B |
+| surface | #FFFFFF | #141414 |
+| surface-2 | #F6F6F6 | #1C1C1C |
+| text | #0B0B0B | #F2F2F2 |
+| muted | #5A5A5A | #B0B0B0 |
+| border | #E2E2E2 | #2E2E2E |
+| primary (brand red, fills) | #E40404 | #E40404 |
+| primary-hover | #C40303 | #C40303 |
+| primary-ink (red used as text) | #C40303 | #FF5A52 |
+| on-primary | #FFFFFF | #FFFFFF |
+| primary-soft | #FDECEC | #2A1212 |
+| error | #B42318 | #FF8A80 |
 | focus | #1D4ED8 | #7FB3FF |
+| WhatsApp button | #0B7A43 | #0B7A43 |
 
-All text pairs checked at 4.5:1 or better (see scripts/contrast check in the build notes).
+Brand red #E40404 is sampled from the Business Play logo files. White on brand red is 4.86:1, so red fills carry white text; red as text uses primary-ink (6.3:1 or better). All text pairs checked at 4.5:1 or better.
 
 ## Type
 Headings: Bricolage Grotesque Variable (self-hosted, font-display swap), 600-800. Body: system UI stack, 16px/1.6. Scale 13/14/16/18/22/28/40/56 (fluid with clamp for h1/h2).

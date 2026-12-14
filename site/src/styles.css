@@ -1,20 +1,22 @@
 /* SellReady — warm editorial minimal. Tokens from design-system/sellready/MASTER.md */
 :root {
   color-scheme: light dark;
-  --bg: #faf8f3;
+  /* Business Play Ltd brand: red #E40404, white, black */
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f2efe7;
-  --text: #17201b;
-  --muted: #4e5a53;
-  --border: #ddd8cc;
-  --primary: #0a6b4b;
-  --primary-hover: #08593e;
+  --surface-2: #f6f6f6;
+  --text: #0b0b0b;
+  --muted: #5a5a5a;
+  --border: #e2e2e2;
+  --primary: #e40404;
+  --primary-hover: #c40303;
+  --primary-ink: #c40303;
   --on-primary: #ffffff;
-  --primary-soft: #e3f1ea;
-  --accent: #e8a317;
+  --primary-soft: #fdecec;
   --error: #b42318;
   --focus: #1d4ed8;
   --wa: #0b7a43;
+  --wa-hover: #096637;
 
   --font-head: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -23,7 +25,7 @@
   --r-sm: 8px;
   --r-md: 12px;
   --r-lg: 20px;
-  --shadow: 0 1px 2px rgb(23 32 27 / 0.06), 0 8px 24px rgb(23 32 27 / 0.06);
+  --shadow: 0 1px 2px rgb(11 11 11 / 0.06), 0 8px 24px rgb(11 11 11 / 0.06);
   --dur-fast: 150ms;
   --dur: 220ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -31,21 +33,20 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1411;
-    --surface: #151d19;
-    --surface-2: #1c2621;
-    --text: #eaf0ec;
-    --muted: #a7b4ac;
-    --border: #2c3a33;
-    --primary: #46c995;
-    --primary-hover: #63d6a8;
-    --on-primary: #052117;
-    --primary-soft: #173528;
-    --accent: #f2b84b;
-    --error: #f97066;
+    --bg: #0b0b0b;
+    --surface: #141414;
+    --surface-2: #1c1c1c;
+    --text: #f2f2f2;
+    --muted: #b0b0b0;
+    --border: #2e2e2e;
+    --primary: #e40404;
+    --primary-hover: #c40303;
+    --primary-ink: #ff5a52;
+    --on-primary: #ffffff;
+    --primary-soft: #2a1212;
+    --error: #ff8a80;
     --focus: #7fb3ff;
-    --wa: #46c995;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
   }
 }
 
@@ -95,11 +96,11 @@ p {
   margin: 0 0 1em;
 }
 a {
-  color: var(--primary);
+  color: var(--primary-ink);
   text-underline-offset: 3px;
 }
 a:hover {
-  color: var(--primary-hover);
+  color: var(--primary-ink);
 }
 code {
   font-family: var(--font-mono);
@@ -193,25 +194,18 @@ code {
   color: var(--text);
 }
 .logo-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--primary);
-  color: var(--on-primary);
-  position: relative;
+  width: 36px;
+  height: 28px;
+  flex: none;
 }
-.logo-mark::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: -3px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 2px solid var(--bg);
+.logo-text {
+  display: grid;
+  gap: 3px;
+}
+.logo-by {
+  font: 600 0.6875rem/1 var(--font-body);
+  color: var(--muted);
+  letter-spacing: 0.01em;
 }
 .main-nav {
   display: none;
@@ -305,7 +299,7 @@ code {
   border-color: var(--border);
 }
 .btn-secondary:hover:not(:disabled) {
-  border-color: var(--primary);
+  border-color: var(--primary-ink);
   color: var(--text);
 }
 .btn-ghost {
@@ -320,7 +314,7 @@ code {
 .btn-link {
   background: none;
   border: 0;
-  color: var(--primary);
+  color: var(--primary-ink);
   text-decoration: underline;
   padding-inline: 4px;
   min-height: 44px;
@@ -330,17 +324,8 @@ code {
   color: #ffffff;
 }
 .btn-whatsapp:hover {
-  background: #096637;
+  background: var(--wa-hover);
   color: #ffffff;
-}
-@media (prefers-color-scheme: dark) {
-  .btn-whatsapp {
-    color: var(--on-primary);
-  }
-  .btn-whatsapp:hover {
-    background: var(--primary-hover);
-    color: var(--on-primary);
-  }
 }
 .btn-row {
   display: flex;
@@ -377,7 +362,7 @@ code {
   display: inline-block;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-ink);
   background: var(--primary-soft);
   padding: 6px 12px;
   border-radius: 999px;
@@ -597,7 +582,7 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 1px;
-  border-color: var(--primary);
+  border-color: var(--primary-ink);
 }
 [aria-invalid="true"] {
   border-color: var(--error) !important;
@@ -643,7 +628,7 @@ textarea:focus-visible {
   user-select: none;
 }
 .chip:has(input:checked) {
-  border-color: var(--primary);
+  border-color: var(--primary-ink);
   background: var(--primary-soft);
 }
 .chip:has(input:focus-visible) {
@@ -692,7 +677,7 @@ textarea:focus-visible {
   margin-top: 3px;
 }
 .mode:has(input:checked) {
-  border-color: var(--primary);
+  border-color: var(--primary-ink);
   background: var(--primary-soft);
 }
 .mode:has(input:focus-visible) {
@@ -765,7 +750,7 @@ textarea:focus-visible {
   margin: 0;
 }
 .key-note .icon {
-  color: var(--primary);
+  color: var(--primary-ink);
   margin-top: 2px;
 }
 
@@ -818,7 +803,7 @@ textarea:focus-visible {
 .prose blockquote {
   margin: 0 0 1em;
   padding: 10px 16px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--primary);
   background: var(--surface-2);
   border-radius: 0 var(--r-sm) var(--r-sm) 0;
 }
@@ -875,8 +860,8 @@ textarea:focus-visible {
   color: var(--text);
 }
 .tab-list [role="tab"][aria-selected="true"] {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
+  color: var(--primary-ink);
+  border-bottom-color: var(--primary-ink);
 }
 .tab-panel h3 {
   font-size: 1.25rem;
@@ -906,7 +891,7 @@ textarea:focus-visible {
   display: grid;
   place-items: center;
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-ink);
   font-weight: 700;
   font-size: 0.875rem;
 }
@@ -960,7 +945,26 @@ textarea:focus-visible {
   margin-inline: auto;
 }
 .help-band {
-  background: var(--primary-soft);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.help-band h2 {
+  color: var(--on-primary);
+}
+.help-inner p {
+  color: var(--on-primary) !important;
+  opacity: 0.95;
+}
+.help-band .btn-whatsapp {
+  background: #ffffff;
+  color: #0b0b0b;
+}
+.help-band .btn-whatsapp:hover {
+  background: #f2f2f2;
+  color: #0b0b0b;
+}
+.help-band :focus-visible {
+  outline-color: #ffffff;
 }
 .help-inner {
   display: grid;
@@ -988,6 +992,11 @@ textarea:focus-visible {
 .footer-row {
   display: grid;
   gap: 8px;
+}
+.footer-brand {
+  height: 32px;
+  width: auto;
+  margin-bottom: 6px;
 }
 .footer-row p {
   margin: 0;
