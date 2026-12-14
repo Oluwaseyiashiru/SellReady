@@ -297,7 +297,8 @@ export default {
     }
 
     if (url.pathname.startsWith("/admin/")) {
-      if (!(await adminAllowed(request, env))) return json({ error: "denied", message: "That password doesn't match." }, 401, {});
+      const access = await adminAccess(request, env);
+      if (access !== "ok") return json({ error: access, message: ADMIN_MESSAGES[access] }, access === "denied" ? 401 : 503, {});
       if (url.pathname === "/admin/summary" && request.method === "GET") return json(await leads.summary(), 200, {});
       if (url.pathname === "/admin/signups.csv" && request.method === "GET") {
         return new Response(toCsv(await leads.signups()), {
@@ -398,13 +399,29 @@ export default {
 
 // ---------- admin ----------
 
-async function adminAllowed(request: Request, env: Env): Promise<boolean> {
-  const want = env.EXPORT_TOKEN?.trim();
-  const got = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
-  if (!want || want.length < 16 || !got) return false;
+const ADMIN_MESSAGES = {
+  not_set:
+    "The relay has no list password yet. In Cloudflare, open sellready-free, then Settings, then Variables and Secrets (not the Build section). Add a Secret named EXPORT_TOKEN, then select Deploy.",
+  too_short:
+    "The list password saved in Cloudflare is shorter than 16 characters, so this page won't accept it. Replace EXPORT_TOKEN with a longer password, then select Deploy.",
+  denied: "That password doesn't match the one saved in Cloudflare. Check for a missing letter, a capital letter or an extra space.",
+} as const;
+
+/** Strip spaces and one pair of wrapping quotes, which are easy to paste by mistake. */
+function cleanToken(v: string | undefined | null): string {
+  const t = (v ?? "").trim();
+  return /^(["']).*\1$/.test(t) && t.length >= 2 ? t.slice(1, -1).trim() : t;
+}
+
+async function adminAccess(request: Request, env: Env): Promise<"ok" | keyof typeof ADMIN_MESSAGES> {
+  const want = cleanToken(env.EXPORT_TOKEN);
+  if (!want) return "not_set";
+  if (want.length < 16) return "too_short";
+  const got = cleanToken((request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, ""));
+  if (!got) return "denied";
   const enc = new TextEncoder();
   const [a, b] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(want)), crypto.subtle.digest("SHA-256", enc.encode(got))]);
-  return crypto.subtle.timingSafeEqual(a, b);
+  return crypto.subtle.timingSafeEqual(a, b) ? "ok" : "denied";
 }
 
 /** Spreadsheet-safe cell: quoted, and never read as a formula. */

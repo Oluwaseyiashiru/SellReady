@@ -4,6 +4,8 @@ main = "src/index.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true
 send_metrics = false
+# Keep variables added in the Cloudflare dashboard when this file deploys.
+keep_vars = true
 
 # The skill's Markdown files are bundled in as plain text.
 [[rules]]

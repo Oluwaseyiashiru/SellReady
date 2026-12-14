@@ -61,7 +61,12 @@ export const ADMIN_PAGE = `<!doctype html>
     fetch(path, { ...opts, headers: { ...(opts.headers || {}), Authorization: "Bearer " + token } });
 
   async function load() {
-    const res = await call("/admin/summary");
+    let res;
+    try {
+      res = await call("/admin/summary");
+    } catch {
+      throw new Error("Couldn't reach the relay. Check your internet connection and try again.");
+    }
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || "Couldn't open the list.");
     const s = await res.json();
     $("s-signups").textContent = s.signups;
