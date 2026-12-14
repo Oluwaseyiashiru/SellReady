@@ -1,0 +1,34 @@
+# SellReady free relay. Cloudflare reads this file when it deploys the worker.
+name = "sellready-free"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+send_metrics = false
+
+# The skill's Markdown files are bundled in as plain text.
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+[vars]
+# Sites allowed to call this relay (comma separated).
+ALLOWED_ORIGINS = "https://oluwaseyiashiru.github.io,http://localhost:5173,http://localhost:4173"
+# Gemini models to try, in order. All have a free tier.
+GEMINI_MODELS = "gemini-3.5-flash,gemini-3.1-flash-lite"
+# Free packs for everyone together per day (UTC), and per visitor per day.
+DAILY_LIMIT = "100"
+PER_VISITOR_LIMIT = "3"
+# GEMINI_API_KEY is a secret: add it in the Cloudflare dashboard, never here.
+
+# One small counter keeps the daily cap. It needs no setup.
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "UsageCounter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["UsageCounter"]
+
+[observability]
+enabled = true

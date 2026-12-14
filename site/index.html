@@ -200,6 +200,13 @@
             <fieldset class="how">
               <legend class="step"><span class="step-num" aria-hidden="true">2</span> How do you want to run it?</legend>
               <div class="mode-switch" role="radiogroup" aria-label="How to run it">
+                <label class="mode" id="mode-free" hidden>
+                  <input type="radio" name="mode" value="free" />
+                  <span class="mode-body">
+                    <span class="mode-title">Write it here for free</span>
+                    <span class="mode-desc">No key and no sign-up. Your posts appear on this page.</span>
+                  </span>
+                </label>
                 <label class="mode">
                   <input type="radio" name="mode" value="copy" checked />
                   <span class="mode-body">
@@ -214,6 +221,20 @@
                     <span class="mode-desc">Your posts appear on this page. The AI company charges your account a small amount for each pack.</span>
                   </span>
                 </label>
+              </div>
+
+              <div class="mode-panel" id="panel-free" hidden>
+                <div class="key-note">
+                  <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+                  <p>Business Play runs this with Google's Gemini on its free plan. Google may use what you type here to improve its products, so leave out anything private, like phone numbers you don't share publicly. You can make <span id="free-per-day">3</span> free packs a day while today's free packs last.</p>
+                </div>
+                <p class="help" id="free-status" aria-live="polite"></p>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary btn-lg" id="generate-free">
+                    <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
+                    <span>Write my content pack</span>
+                  </button>
+                </div>
               </div>
 
               <div class="mode-panel" id="panel-copy">

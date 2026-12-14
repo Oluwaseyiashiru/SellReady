@@ -2,6 +2,7 @@ import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "./styles.css";
 import { basePrompt, copyPrompt, systemPrompt, apiUserMessage, type Brief } from "./prompt";
 import { PROVIDERS, FriendlyError, generate, type ProviderId } from "./providers";
+import { FREE_API, FreeClosedError, freeStatus, generateFree } from "./free";
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => Array.from(document.querySelectorAll(sel)) as T[];
@@ -144,11 +145,18 @@ form.addEventListener("input", saveBrief);
 form.addEventListener("change", saveBrief);
 
 // ---------- mode switch ----------
-function currentMode(): "copy" | "key" {
-  return ($<HTMLInputElement>('input[name="mode"]:checked')?.value as "copy" | "key") ?? "copy";
+type Mode = "free" | "copy" | "key";
+function currentMode(): Mode {
+  return ($<HTMLInputElement>('input[name="mode"]:checked')?.value as Mode) ?? "copy";
+}
+function setMode(mode: Mode): void {
+  const r = $<HTMLInputElement>(`input[name="mode"][value="${mode}"]`);
+  if (r) r.checked = true;
+  applyMode();
 }
 function applyMode(): void {
   const mode = currentMode();
+  $("#panel-free").hidden = mode !== "free";
   $("#panel-copy").hidden = mode !== "copy";
   $("#panel-key").hidden = mode !== "key";
 }
@@ -294,16 +302,18 @@ async function renderMarkdown(md: string): Promise<string> {
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (currentMode() !== "key") return;
-  if (!validate(["f-name", "f-sells", "f-link", "f-key"])) return;
-  storeKey();
+  const mode = currentMode();
+  if (mode === "copy") return;
+  if (!validate(mode === "key" ? ["f-name", "f-sells", "f-link", "f-key"] : ["f-name", "f-sells", "f-link"])) return;
+  if (mode === "key") storeKey();
 
   const brief = readBrief();
   const p = provider();
+  const who = mode === "free" ? "Google Gemini" : PROVIDERS[p].label;
   const out = $("#output");
   const body = $("#output-body");
   const status = $("#output-status");
-  const genBtn = $<HTMLButtonElement>("#generate");
+  const genBtn = $<HTMLButtonElement>(mode === "free" ? "#generate-free" : "#generate");
   const stopBtn = $<HTMLButtonElement>("#stop");
   const copyBtn = $<HTMLButtonElement>("#copy-output");
   const dlBtn = $<HTMLButtonElement>("#download-output");
@@ -318,7 +328,7 @@ form.addEventListener("submit", async (e) => {
   stopBtn.hidden = false;
   genBtn.disabled = true;
   genBtn.querySelector("span")!.textContent = "Writing…";
-  status.textContent = `${PROVIDERS[p].label} is writing your pack. This usually takes one to three minutes.`;
+  status.textContent = `${who} is writing your pack. This usually takes one to three minutes.`;
   status.classList.remove("is-error");
   out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
@@ -335,7 +345,16 @@ form.addEventListener("submit", async (e) => {
   const notes: string[] = [];
 
   try {
-    await generate({
+    const onText = (t: string) => {
+      outputText += t;
+      paint();
+    };
+    const onNote = (n: string) => {
+      notes.push(n);
+      status.textContent = n;
+    };
+    if (mode === "free") await generateFree(brief, controller.signal, onText, onNote);
+    else await generate({
       provider: p,
       apiKey: keyInput.value.trim(),
       model: modelInput.value.trim() || PROVIDERS[p].defaultModel,
@@ -343,14 +362,8 @@ form.addEventListener("submit", async (e) => {
       user: apiUserMessage(brief),
       hasLink: brief.link !== "",
       signal: controller.signal,
-      onText: (t) => {
-        outputText += t;
-        paint();
-      },
-      onNote: (n) => {
-        notes.push(n);
-        status.textContent = n;
-      },
+      onText,
+      onNote,
     });
     body.innerHTML = await renderMarkdown(outputText);
     status.textContent = outputText.trim()
@@ -360,7 +373,15 @@ form.addEventListener("submit", async (e) => {
     const msg = err instanceof FriendlyError ? err.message : `Something went wrong: ${err instanceof Error ? err.message : String(err)}`;
     status.textContent = msg;
     status.classList.add("is-error");
-    if (!outputText) {
+    if (err instanceof FreeClosedError && !outputText) {
+      // The free route can't take it now: hand over to the copy route, which is free too.
+      out.hidden = true;
+      closeFree(msg);
+      setMode("copy");
+      formErr.textContent = msg;
+      formErr.hidden = false;
+      formErr.focus();
+    } else if (!outputText) {
       out.hidden = true;
       formErr.textContent = msg;
       formErr.hidden = false;
@@ -371,7 +392,7 @@ form.addEventListener("submit", async (e) => {
   } finally {
     controller = null;
     stopBtn.hidden = true;
-    genBtn.disabled = false;
+    genBtn.disabled = mode === "free" && freeClosed;
     genBtn.querySelector("span")!.textContent = "Write my content pack";
     copyBtn.disabled = !outputText;
     dlBtn.disabled = !outputText;
@@ -445,8 +466,31 @@ async function loadStars(): Promise<void> {
   }
 }
 
+// ---------- free route ----------
+let freeClosed = false;
+function closeFree(message: string): void {
+  freeClosed = true;
+  $("#free-status").textContent = message;
+  $<HTMLButtonElement>("#generate-free").disabled = true;
+}
+
+function setupFree(): void {
+  if (!FREE_API) return;
+  $("#mode-free").hidden = false;
+  setMode("free");
+  void freeStatus().then((s) => {
+    if (s.open) {
+      $("#free-status").textContent = `${s.left} free packs left today.`;
+      return;
+    }
+    closeFree(s.message ?? "The free route is closed for now. Paste the prompt into your own AI app instead.");
+    if (currentMode() === "free") setMode("copy");
+  });
+}
+
 // ---------- start ----------
 restoreBrief();
+setupFree();
 applyMode();
 applyProvider();
 saveBrief();
