@@ -2,7 +2,8 @@ import "@fontsource-variable/archivo/wdth.css";
 import "./styles.css";
 import { basePrompt, copyPrompt, systemPrompt, apiUserMessage, type Brief } from "./prompt";
 import { PROVIDERS, FriendlyError, generate, type ProviderId } from "./providers";
-import { FREE_API, FreeClosedError, freeStatus, generateFree } from "./free";
+import { FREE_API, FreeClosedError, ShareNeededError, freeStatus, generateFree, type FreeStatus } from "./free";
+import { JOINED_STORE, countIncomingVisit, joinList, myCode, shareMessage, shareUrl } from "./share";
 
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
 const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => Array.from(document.querySelectorAll(sel)) as T[];
@@ -53,6 +54,8 @@ function readBrief(): Brief {
     voice: String(fd.get("voice") ?? ""),
     days: fd.get("days") === "14" ? 14 : 7,
     notes: String(fd.get("notes") ?? ""),
+    credit: fd.get("credit") === "on",
+    ref: myCode(),
   };
 }
 
@@ -136,6 +139,7 @@ function restoreBrief(): void {
   set("voice", b.voice);
   set("notes", b.notes);
   if (b.days) set("days", String(b.days));
+  $<HTMLInputElement>("#f-credit").checked = b.credit !== false;
   if (Array.isArray(b.platforms)) {
     for (const box of $$<HTMLInputElement>('input[name="platforms"]')) box.checked = b.platforms.includes(box.value);
   }
@@ -386,7 +390,13 @@ form.addEventListener("submit", async (e) => {
     const msg = err instanceof FriendlyError ? err.message : `Something went wrong: ${err instanceof Error ? err.message : String(err)}`;
     status.textContent = msg;
     status.classList.add("is-error");
-    if (err instanceof FreeClosedError && !outputText) {
+    if (err instanceof ShareNeededError && !outputText) {
+      // Today's free pack is used: point to sharing, and keep the free route open for when friends come.
+      out.hidden = true;
+      formErr.textContent = msg;
+      formErr.hidden = false;
+      showShareBox(true);
+    } else if (err instanceof FreeClosedError && !outputText) {
       // The free route can't take it now: hand over to the copy route, which is free too.
       out.hidden = true;
       closeFree(msg);
@@ -409,6 +419,7 @@ form.addEventListener("submit", async (e) => {
     genBtn.querySelector("span")!.textContent = "Write my content pack";
     copyBtn.disabled = !outputText;
     dlBtn.disabled = !outputText;
+    if (mode === "free") void refreshFree();
   }
 });
 
@@ -488,17 +499,137 @@ function closeFree(message: string): void {
   $<HTMLButtonElement>("#generate-free").disabled = true;
 }
 
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+function showFreeStatus(s: FreeStatus): void {
+  $("#free-per-day").textContent = plural(s.perVisitor, "free pack", "free packs");
+  const m = s.mine;
+  if (!m) return;
+  const parts = [
+    m.freeLeft > 0 ? "Today's free pack is ready." : "You've used today's free pack.",
+    `Extra packs ready: ${m.bonus}.`,
+    `Friends who opened your link: ${m.friends}.`,
+  ];
+  $("#share-count").textContent = parts.join(" ");
+  if (m.joined) markJoined("You're on the SellReady WhatsApp list.");
+}
+
+async function refreshFree(): Promise<FreeStatus> {
+  const s = await freeStatus(myCode());
+  showFreeStatus(s);
+  return s;
+}
+
 function setupFree(): void {
   if (!FREE_API) return;
   $("#mode-free").hidden = false;
   setMode("free");
-  void freeStatus().then((s) => {
-    if (s.open) {
-      $("#free-status").textContent = `${s.left} free packs left today.`;
+  void countIncomingVisit()
+    .then(() => refreshFree())
+    .then((s) => {
+      if (s.open) return;
+      closeFree(s.message ?? "The free route is closed for now. Paste the prompt into your own AI app instead.");
+      if (currentMode() === "free") setMode("copy");
+    });
+}
+
+// ---------- share to unlock ----------
+function setupShare(): void {
+  const wa = $<HTMLAnchorElement>("#share-wa");
+  wa.href = `https://wa.me/?text=${encodeURIComponent(shareMessage())}`;
+  $("#share-link").textContent = `Your link: ${shareUrl()}`;
+  $("#share-copy").addEventListener("click", async () => {
+    toast((await copyText(shareUrl())) ? "Your link is copied. Paste it in a chat, status or group." : "Couldn't copy. Copy the link shown under the buttons.");
+  });
+}
+
+function showShareBox(focus: boolean): void {
+  if (currentMode() !== "free") setMode("free");
+  const box = $("#share-box");
+  box.classList.remove("is-pulse");
+  void box.offsetWidth;
+  box.classList.add("is-pulse");
+  if (focus) {
+    box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    box.focus({ preventScroll: true });
+  }
+}
+
+// ---------- WhatsApp list ----------
+function markJoined(message: string): void {
+  $("#join-form").hidden = true;
+  const done = $("#join-done");
+  done.textContent = message;
+  done.hidden = false;
+  try {
+    localStorage.setItem(JOINED_STORE, "1");
+  } catch {
+    /* storage off */
+  }
+}
+
+function setupJoin(): void {
+  if (!FREE_API) return;
+  $("#join").hidden = false;
+  const joined = (() => {
+    try {
+      return localStorage.getItem(JOINED_STORE) === "1";
+    } catch {
+      return false;
+    }
+  })();
+  if (joined) {
+    markJoined("You're on the SellReady WhatsApp list.");
+    return;
+  }
+  const business = $<HTMLInputElement>("#j-business");
+  const syncBusiness = () => {
+    if (!business.dataset.touched) business.value = $<HTMLInputElement>("#f-name").value.trim();
+  };
+  business.addEventListener("input", () => (business.dataset.touched = "1"));
+  $("#f-name").addEventListener("input", syncBusiness);
+  syncBusiness();
+
+  const numberInput = $<HTMLInputElement>("#j-number");
+  const numberOk = (v: string) => {
+    const n = v.replace(/[\s().-]/g, "");
+    return /^(\+|00)?[1-9]\d{7,14}$/.test(n) || /^0\d{10}$/.test(n);
+  };
+  numberInput.addEventListener("input", () => {
+    if (numberInput.getAttribute("aria-invalid")) setFieldError("j-number", numberOk(numberInput.value) ? "" : $("#j-number-err").textContent ?? "");
+  });
+
+  $<HTMLFormElement>("#join-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = $("#join-error");
+    err.hidden = true;
+    if (!numberOk(numberInput.value)) {
+      setFieldError("j-number", "Type your WhatsApp number with the country code, like +234 803 123 4567, or as 0803 123 4567.");
+      numberInput.focus();
       return;
     }
-    closeFree(s.message ?? "The free route is closed for now. Paste the prompt into your own AI app instead.");
-    if (currentMode() === "free") setMode("copy");
+    setFieldError("j-number", "");
+    const btn = $<HTMLButtonElement>("#join-btn");
+    btn.disabled = true;
+    btn.querySelector("span")!.textContent = "Joining…";
+    const r = await joinList({
+      number: numberInput.value,
+      name: $<HTMLInputElement>("#j-name").value.trim(),
+      business: business.value.trim(),
+      offers: $<HTMLInputElement>("#j-offers").checked,
+    });
+    btn.disabled = false;
+    btn.querySelector("span")!.textContent = "Join the list";
+    if (!r.ok) {
+      err.textContent = r.message ?? "We couldn't add you just now. Try again in a minute.";
+      err.hidden = false;
+      err.focus();
+      return;
+    }
+    markJoined(r.already ? "You're on the SellReady WhatsApp list. Your details are updated." : "You're on the SellReady WhatsApp list. 1 extra free pack is added for you on this page.");
+    void refreshFree();
   });
 }
 
@@ -509,6 +640,8 @@ try {
 } catch {
   /* storage off */
 }
+setupShare();
+setupJoin();
 setupFree();
 applyMode();
 applyProvider();

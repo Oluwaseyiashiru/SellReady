@@ -18,17 +18,30 @@ ALLOWED_ORIGINS = "https://oluwaseyiashiru.github.io,http://localhost:5173,http:
 GEMINI_MODELS = "gemini-3.5-flash,gemini-3.1-flash-lite"
 # Free packs for everyone together per day (UTC), and per visitor per day.
 DAILY_LIMIT = "100"
-PER_VISITOR_LIMIT = "3"
-# GEMINI_API_KEY is a secret: add it in the Cloudflare dashboard, never here.
+# One free pack per visitor per day. Each friend who opens their share link,
+# and joining the WhatsApp list, adds one extra pack (see src/leads.ts).
+PER_VISITOR_LIMIT = "1"
+# Secrets: add these in the Cloudflare dashboard, never here.
+#   GEMINI_API_KEY  Business Play's Google AI Studio key.
+#   EXPORT_TOKEN    Password for /admin, where the WhatsApp sign-up list is read.
 
 # One small counter keeps the daily cap. It needs no setup.
 [[durable_objects.bindings]]
 name = "COUNTER"
 class_name = "UsageCounter"
 
+# Share links and the WhatsApp sign-up list. Kept for good, never reset.
+[[durable_objects.bindings]]
+name = "LEADS"
+class_name = "LeadStore"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["UsageCounter"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["LeadStore"]
 
 [observability]
 enabled = true

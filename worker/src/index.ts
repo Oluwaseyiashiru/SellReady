@@ -7,8 +7,12 @@
 // prompt that a visitor wrote, so the key can't be used as a general AI.
 //
 // Routes
-//   GET  /status    -> { open, reason?, left }
-//   POST /generate  -> text/event-stream of {t} | {note} | {error, message} | {done}
+//   GET  /status?me=CODE -> { open, reason?, left, perVisitor, mine? }
+//   POST /generate       -> text/event-stream of {t} | {note} | {error, message} | {done}
+//   POST /visit          -> a friend opened someone's share link: { counted }
+//   POST /signup         -> joins the WhatsApp list: { ok, bonus, already }
+//   GET  /admin          -> Business Play's page to download the sign-up list
+//                           (needs the EXPORT_TOKEN secret)
 
 import promptFile from "../../prompts/sellready-prompt.md";
 import platforms from "../../references/platforms.md";
@@ -17,8 +21,11 @@ import truthRules from "../../references/truth-rules.md";
 import niches from "../../references/niches.md";
 import { apiUserMessage, makeSystemPrompt, type Brief } from "../../site/src/prompt-core";
 import type { Refusal, UsageCounter } from "./counter";
+import type { LeadStore, SignupRow } from "./leads";
+import { ADMIN_PAGE } from "./admin";
 
 export { UsageCounter } from "./counter";
+export { LeadStore } from "./leads";
 
 interface Env {
   GEMINI_API_KEY?: string;
@@ -29,6 +36,9 @@ interface Env {
   DAILY_LIMIT: string;
   PER_VISITOR_LIMIT: string;
   COUNTER: DurableObjectNamespace<UsageCounter>;
+  LEADS: DurableObjectNamespace<LeadStore>;
+  /** Password for /admin, set as a Cloudflare secret. Without it, /admin stays shut. */
+  EXPORT_TOKEN?: string;
 }
 
 const SYSTEM = makeSystemPrompt({ promptFile, platforms, hooks, truthRules, niches });
@@ -39,7 +49,7 @@ const LIMITS = { name: 120, sells: 2000, link: 500, buyers: 600, voice: 300, not
 
 const MESSAGES: Record<Refusal | "not_configured" | "busy" | "failed", string> = {
   daily_limit: "Today's free packs are used up. Paste the prompt into your own AI app instead: it's free and gives the same pack.",
-  visitor_limit: "You've used today's free packs. Paste the prompt into your own AI app instead: it's free and gives the same pack.",
+  visitor_limit: "You've used today's free pack. Share your SellReady link: each friend who opens it gives you 1 more free pack. Or paste the prompt into your own AI app, which is free too.",
   paused: "The free route is resting for a little while. Paste the prompt into your own AI app instead: it's free and gives the same pack.",
   not_configured: "The free route isn't switched on yet. Paste the prompt into your own AI app instead.",
   busy: "Google's free AI is busy right now. Try again in a few minutes, or paste the prompt into your own AI app.",
@@ -79,6 +89,28 @@ async function visitorId(request: Request): Promise<string> {
   return [...new Uint8Array(hash).slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** A hash of the connection only (no day), used to stop one person farming share links or sign-ups. */
+async function networkId(request: Request): Promise<string> {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`net|${ip}`));
+  return [...new Uint8Array(hash).slice(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Each browser makes its own random share code (see site/src/share.ts). */
+function code(v: unknown): string | null {
+  return typeof v === "string" && /^[a-z0-9]{10}$/.test(v) ? v : null;
+}
+
+/** Turns what people type into +<country><number>. Numbers starting with 0 are read as Nigerian. */
+export function whatsappNumber(raw: unknown): string | null {
+  if (typeof raw !== "string" || raw.length > 40) return null;
+  let n = raw.replace(/[\s().-]/g, "");
+  if (n.startsWith("00")) n = `+${n.slice(2)}`;
+  if (/^0\d{10}$/.test(n)) n = `+234${n.slice(1)}`;
+  if (/^234\d{10}$/.test(n)) n = `+${n}`;
+  return /^\+[1-9]\d{7,14}$/.test(n) ? n : null;
+}
+
 function str(v: unknown, max: number): string | null {
   if (v === undefined || v === null) return "";
   if (typeof v !== "string" || v.length > max) return null;
@@ -102,7 +134,13 @@ function readBrief(body: unknown): Brief | string {
   if (link && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(link)) return "Start the link with https://, or leave it empty.";
   const plats = Array.isArray(b.platforms) ? b.platforms.filter((p): p is string => typeof p === "string" && PLATFORMS.includes(p)) : [];
   const days = b.days === 14 || b.days === "14" ? 14 : 7;
-  return { name, sells, link, buyers, voice, notes, platforms: plats.slice(0, PLATFORMS.length), days };
+  return {
+    name, sells, link, buyers, voice, notes,
+    platforms: plats.slice(0, PLATFORMS.length),
+    days,
+    credit: b.credit !== false,
+    ref: code(b.ref) ?? "",
+  };
 }
 
 // ---------- Gemini ----------
@@ -206,13 +244,77 @@ export default {
     const daily = num(env.DAILY_LIMIT, 100);
     const perVisitor = num(env.PER_VISITOR_LIMIT, 3);
     const counter = env.COUNTER.get(env.COUNTER.idFromName("free-route"));
+    const leads = env.LEADS.get(env.LEADS.idFromName("leads"));
 
     if (request.method === "OPTIONS") return new Response(null, { status: allowedOrigin ? 204 : 403, headers: cors });
 
     if (url.pathname === "/status" && request.method === "GET") {
-      if (!env.GEMINI_API_KEY?.trim()) return json({ open: false, reason: "not_configured", left: 0 }, 200, cors);
+      if (!env.GEMINI_API_KEY?.trim()) return json({ open: false, reason: "not_configured", left: 0, perVisitor }, 200, cors);
       const s = await counter.status(daily);
-      return json({ open: s.ok, reason: s.reason, left: s.left }, 200, cors);
+      const me = code(url.searchParams.get("me"));
+      let mine;
+      if (me) {
+        const [m, freeLeft] = await Promise.all([leads.mine(me), counter.visitorLeft(await visitorId(request), perVisitor)]);
+        mine = { ...m, freeLeft };
+      }
+      return json({ open: s.ok, reason: s.reason, left: s.left, perVisitor, mine }, 200, cors);
+    }
+
+    if (url.pathname === "/visit" && request.method === "POST") {
+      if (!allowedOrigin) return json({ error: "origin" }, 403, cors);
+      const body = (await request.json().catch(() => null)) as { ref?: unknown; me?: unknown } | null;
+      const ref = code(body?.ref);
+      const me = code(body?.me);
+      if (!ref || !me) return json({ error: "bad_request" }, 400, cors);
+      const counted = await leads.visit(ref, me, await networkId(request));
+      return json({ counted }, 200, cors);
+    }
+
+    if (url.pathname === "/signup" && request.method === "POST") {
+      if (!allowedOrigin) return json({ error: "origin", message: "This only works from the SellReady website." }, 403, cors);
+      const b = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+      const me = code(b?.me);
+      const number = whatsappNumber(b?.number);
+      const name = str(b?.name, 80);
+      const business = str(b?.business, LIMITS.name);
+      if (!me || name === null || business === null) return json({ error: "bad_request", message: "Something in the form is too long. Shorten it and try again." }, 400, cors);
+      if (!number) return json({ error: "bad_number", message: "Type your WhatsApp number with the country code, like +234 803 123 4567, or as 0803 123 4567." }, 400, cors);
+      const r = await leads.signup({ code: me, number, name, business, offers: b?.offers === true }, await networkId(request));
+      if (!r.ok) return json({ error: "too_many", message: "Too many sign-ups from this connection today. Try again tomorrow." }, 429, cors);
+      return json(r, 200, cors);
+    }
+
+    if (url.pathname === "/admin" && request.method === "GET") {
+      return new Response(ADMIN_PAGE, {
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Robots-Tag": "noindex",
+          "Referrer-Policy": "no-referrer",
+          "X-Frame-Options": "DENY",
+        },
+      });
+    }
+
+    if (url.pathname.startsWith("/admin/")) {
+      if (!(await adminAllowed(request, env))) return json({ error: "denied", message: "That password doesn't match." }, 401, {});
+      if (url.pathname === "/admin/summary" && request.method === "GET") return json(await leads.summary(), 200, {});
+      if (url.pathname === "/admin/signups.csv" && request.method === "GET") {
+        return new Response(toCsv(await leads.signups()), {
+          headers: {
+            "Content-Type": "text/csv; charset=utf-8",
+            "Content-Disposition": `attachment; filename="sellready-whatsapp-list-${new Date().toISOString().slice(0, 10)}.csv"`,
+            "Cache-Control": "no-store",
+          },
+        });
+      }
+      if (url.pathname === "/admin/remove" && request.method === "POST") {
+        const b = (await request.json().catch(() => null)) as { number?: unknown } | null;
+        const number = whatsappNumber(b?.number);
+        if (!number) return json({ error: "bad_number", message: "Type the number with its country code." }, 400, {});
+        return json({ removed: await leads.remove(number), number }, 200, {});
+      }
+      return json({ error: "not_found" }, 404, {});
     }
 
     if (url.pathname === "/generate" && request.method === "POST") {
@@ -227,12 +329,24 @@ export default {
       if (typeof brief === "string") return json({ error: "bad_request", message: brief }, 400, cors);
 
       const visitor = await visitorId(request);
-      const r = await counter.reserve(visitor, daily, perVisitor);
+      const me = code((body as Record<string, unknown>).ref);
+      let r = await counter.reserve(visitor, daily, perVisitor);
+      // Today's own free pack is used: spend an extra pack earned by sharing, if there is one.
+      let extra = false;
+      if (!r.ok && r.reason === "visitor_limit" && me && (await leads.useBonus(me))) {
+        r = await counter.reserveExtra(daily);
+        if (r.ok) extra = true;
+        else await leads.refundBonus(me);
+      }
       if (!r.ok) return json({ error: r.reason, message: MESSAGES[r.reason!] }, 429, cors);
+      const giveBack = async () => {
+        if (extra && me) await Promise.all([counter.refundExtra(), leads.refundBonus(me)]);
+        else await counter.refund(visitor);
+      };
 
       const up = await callGemini(env, brief);
       if (!up.ok) {
-        ctx.waitUntil(counter.refund(visitor));
+        ctx.waitUntil(giveBack());
         if (up.kind === "limit") {
           ctx.waitUntil(counter.pause(15 * 60_000));
           return json({ error: "paused", message: MESSAGES.paused }, 429, cors);
@@ -250,16 +364,16 @@ export default {
         (async () => {
           let sent = 0;
           try {
-            await write({ note: `Writing with Google Gemini. ${r.left} free packs left today.` });
+            await write({ note: `Writing with Google Gemini${extra ? ", using 1 of the extra packs you earned" : ""}.` });
             sent = await relay(up.res, write);
             if (!sent) {
-              await counter.refund(visitor);
+              await giveBack();
               await write({ error: "failed", message: MESSAGES.failed });
             }
             await write({ done: true });
           } catch (err) {
             console.warn("relay stopped", err instanceof Error ? err.message : String(err));
-            if (!sent) await counter.refund(visitor).catch(() => {});
+            if (!sent) await giveBack().catch(() => {});
             await write({ error: "failed", message: MESSAGES.failed }).catch(() => {});
           } finally {
             await writer.close().catch(() => {});
@@ -281,3 +395,36 @@ export default {
     return json({ error: "not_found" }, 404, cors);
   },
 } satisfies ExportedHandler<Env>;
+
+// ---------- admin ----------
+
+async function adminAllowed(request: Request, env: Env): Promise<boolean> {
+  const want = env.EXPORT_TOKEN?.trim();
+  const got = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!want || want.length < 16 || !got) return false;
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(want)), crypto.subtle.digest("SHA-256", enc.encode(got))]);
+  return crypto.subtle.timingSafeEqual(a, b);
+}
+
+/** Spreadsheet-safe cell: quoted, and never read as a formula. */
+function cell(v: string): string {
+  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
+function toCsv(rows: SignupRow[]): string {
+  const head = ["WhatsApp number (with country code)", "WhatsApp link", "Name", "Business", "Said yes to offers", "Joined (UTC)", "Last updated (UTC)"];
+  const lines = rows.map((r) =>
+    [
+      cell(r.number.slice(1).replace(/^(\d{3})(\d{3})(\d{3})/, "$1 $2 $3 ")),
+      cell(`https://wa.me/${r.number.slice(1)}`),
+      cell(r.name),
+      cell(r.business),
+      cell(r.offers ? "Yes" : "No"),
+      cell(r.created.slice(0, 16).replace("T", " ")),
+      cell(r.updated.slice(0, 16).replace("T", " ")),
+    ].join(","),
+  );
+  return `\ufeff${[head.map(cell).join(","), ...lines].join("\r\n")}\r\n`;
+}

@@ -189,6 +189,10 @@
                 <textarea id="f-notes" name="notes" rows="2" aria-describedby="f-notes-help"></textarea>
                 <p class="help" id="f-notes-help">Real deadlines, offers, delivery areas, how buyers order. SellReady never makes these up.</p>
               </div>
+              <div class="field">
+                <label class="check check-top" for="f-credit"><input type="checkbox" id="f-credit" name="credit" checked aria-describedby="f-credit-help" /> <span>Add a short "Made with SellReady" line to the end of each post</span></label>
+                <p class="help" id="f-credit-help">It helps other business owners find SellReady, and friends who tap it count towards your extra free packs. Untick it to leave it out.</p>
+              </div>
             </fieldset>
 
             <fieldset class="how">
@@ -225,9 +229,23 @@
               <div class="mode-panel" id="panel-free" hidden>
                 <div class="key-note">
                   <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
-                  <p>Business Play runs this with Google's Gemini on its free plan. Google may use what you type here to improve its products, so leave out anything private, like phone numbers you don't share publicly. You can make <span id="free-per-day">3</span> free packs a day while today's free packs last.</p>
+                  <p>Business Play runs this with Google's Gemini on its free plan. Google may use what you type here to improve its products, so leave out anything private, like phone numbers you don't share publicly. You get <span id="free-per-day">1 free pack</span> a day while today's free packs last.</p>
                 </div>
                 <p class="help" id="free-status" aria-live="polite"></p>
+                <div class="share-box" id="share-box" tabindex="-1" aria-labelledby="share-title">
+                  <h3 class="share-title" id="share-title">Want more free packs? Share your link</h3>
+                  <p>Each friend who opens your SellReady link gives you 1 more free pack. Joining our WhatsApp list below gives you 1 more.</p>
+                  <p class="share-count" id="share-count" aria-live="polite"></p>
+                  <div class="btn-row">
+                    <a class="btn btn-whatsapp" id="share-wa" href="https://wa.me/" target="_blank" rel="noopener">
+                      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> Share on WhatsApp
+                    </a>
+                    <button type="button" class="btn btn-secondary" id="share-copy">
+                      <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy my link
+                    </button>
+                  </div>
+                  <p class="help share-link" id="share-link"></p>
+                </div>
                 <div class="btn-row">
                   <button type="submit" class="btn btn-primary btn-lg" id="generate-free">
                     <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
@@ -321,6 +339,38 @@
             </div>
             <p class="output-status" id="output-status"></p>
             <div class="output-body prose" id="output-body" aria-live="off"></div>
+          </section>
+
+          <section class="panel join" id="join" aria-labelledby="join-title" hidden>
+            <h3 id="join-title">Join the SellReady list on WhatsApp</h3>
+            <p>Business Play sends SellReady updates and selling tips on WhatsApp. <span id="join-bonus">Join and you get 1 more free pack on this page.</span></p>
+            <form id="join-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="j-name">Your name <span class="optional">(optional)</span></label>
+                  <input id="j-name" name="name" type="text" autocomplete="name" maxlength="80" />
+                </div>
+                <div class="field">
+                  <label for="j-business">Business name</label>
+                  <input id="j-business" name="business" type="text" autocomplete="organization" maxlength="120" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="j-number">WhatsApp number</label>
+                <input id="j-number" name="number" type="tel" inputmode="tel" autocomplete="tel" placeholder="+234 803 123 4567" required aria-describedby="j-number-help j-number-err" />
+                <p class="help" id="j-number-help">With the country code. A number starting with 0 is read as Nigerian.</p>
+                <p class="field-error" id="j-number-err" hidden></p>
+              </div>
+              <div class="field">
+                <label class="check check-top" for="j-offers"><input type="checkbox" id="j-offers" name="offers" /> <span>Also send me BusinessSense offers and training news</span></label>
+              </div>
+              <p class="help">When you join, Business Play keeps your number to send you SellReady updates on WhatsApp. Only Business Play sees it. Reply STOP any time and we'll remove it.</p>
+              <div class="btn-row join-actions">
+                <button type="submit" class="btn btn-primary" id="join-btn"><span>Join the list</span></button>
+              </div>
+              <p class="form-error" id="join-error" role="alert" tabindex="-1" hidden></p>
+            </form>
+            <p class="join-done" id="join-done" role="status" hidden></p>
           </section>
         </div>
       </section>

@@ -860,6 +860,78 @@ textarea:focus-visible {
   margin-top: 2px;
 }
 
+/* ---------- share to unlock ---------- */
+.share-box {
+  display: grid;
+  gap: 10px;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--r-md);
+  padding: 16px;
+  background: var(--primary-soft);
+}
+.share-box:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.share-box.is-pulse {
+  animation: share-pulse 1.2s var(--ease-out) 2;
+}
+@keyframes share-pulse {
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 30%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-box.is-pulse { animation: none; }
+}
+.share-title {
+  font: 700 1.05rem/1.3 var(--font-head);
+  margin: 0;
+}
+.share-box p {
+  margin: 0;
+}
+.share-count {
+  font-weight: 600;
+}
+.share-count:empty,
+.share-link:empty {
+  display: none;
+}
+.share-link {
+  overflow-wrap: anywhere;
+}
+.check.check-top {
+  align-items: flex-start;
+  margin-right: 0;
+}
+.check.check-top input {
+  margin-top: 3px;
+  flex: none;
+}
+
+/* ---------- WhatsApp list ---------- */
+.join {
+  margin-top: 24px;
+}
+.join h3 {
+  margin: 0 0 6px;
+}
+.join > p {
+  margin: 0 0 16px;
+}
+.join .optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+.join-actions {
+  margin-top: 16px;
+}
+.join-done {
+  margin: 0;
+  font-weight: 600;
+  border-left: 3px solid var(--wa);
+  padding-left: 10px;
+}
+
 /* ---------- output ---------- */
 .output {
   margin-top: 24px;

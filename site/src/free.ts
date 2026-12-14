@@ -10,9 +10,21 @@ export const FREE_API: string = (import.meta.env.VITE_FREE_API_URL ?? "").trim()
 /** The free route can't take this pack now; the page should offer the copy route. */
 export class FreeClosedError extends FriendlyError {}
 
+/** Today's own free pack is used and no extra packs are left: the page should point to sharing. */
+export class ShareNeededError extends FriendlyError {}
+
+export interface Mine {
+  friends: number;
+  bonus: number;
+  joined: boolean;
+  freeLeft: number;
+}
+
 export interface FreeStatus {
   open: boolean;
   left: number;
+  perVisitor: number;
+  mine?: Mine;
   message?: string;
 }
 
@@ -22,15 +34,21 @@ const CLOSED: Record<string, string> = {
   not_configured: "The free route isn't switched on yet. Paste the prompt into your own AI app instead.",
 };
 
-export async function freeStatus(): Promise<FreeStatus> {
-  if (!FREE_API) return { open: false, left: 0 };
+export async function freeStatus(me: string): Promise<FreeStatus> {
+  if (!FREE_API) return { open: false, left: 0, perVisitor: 1 };
   try {
-    const res = await fetch(`${FREE_API}/status`, { cache: "no-store" });
-    if (!res.ok) return { open: false, left: 0, message: CLOSED.paused };
-    const s = (await res.json()) as { open?: boolean; left?: number; reason?: string };
-    return { open: !!s.open, left: s.left ?? 0, message: s.open ? undefined : CLOSED[s.reason ?? ""] ?? CLOSED.paused };
+    const res = await fetch(`${FREE_API}/status?me=${encodeURIComponent(me)}`, { cache: "no-store" });
+    if (!res.ok) return { open: false, left: 0, perVisitor: 1, message: CLOSED.paused };
+    const s = (await res.json()) as { open?: boolean; left?: number; reason?: string; perVisitor?: number; mine?: Mine };
+    return {
+      open: !!s.open,
+      left: s.left ?? 0,
+      perVisitor: s.perVisitor ?? 1,
+      mine: s.mine,
+      message: s.open ? undefined : CLOSED[s.reason ?? ""] ?? CLOSED.paused,
+    };
   } catch {
-    return { open: false, left: 0, message: CLOSED.paused };
+    return { open: false, left: 0, perVisitor: 1, message: CLOSED.paused };
   }
 }
 
@@ -55,13 +73,16 @@ export async function generateFree(
 
   if (!res.ok || !res.body) {
     let message = "The free route couldn't write your pack. Paste the prompt into your own AI app instead.";
+    let code = "";
     try {
-      const j = (await res.json()) as { message?: string };
+      const j = (await res.json()) as { message?: string; error?: string };
       if (j.message) message = j.message;
+      code = j.error ?? "";
     } catch {
       /* not JSON */
     }
     if (res.status === 400) throw new FriendlyError(message);
+    if (res.status === 429 && code === "visitor_limit") throw new ShareNeededError(message);
     throw new FreeClosedError(message);
   }
 

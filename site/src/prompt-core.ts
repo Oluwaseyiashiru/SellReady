@@ -19,6 +19,18 @@ export interface Brief {
   voice: string;
   days: 7 | 14;
   notes: string;
+  /** Add the "Made with SellReady" line to each post. On unless the owner turns it off. */
+  credit?: boolean;
+  /** The owner's own share code, so the credit line's link counts their friends. */
+  ref?: string;
+}
+
+export const SITE_URL = "https://oluwaseyiashiru.github.io/SellReady/";
+
+/** The line at the end of each post. Short, with the owner's share code when there is one. */
+export function creditLine(b: Brief): string {
+  const address = SITE_URL.replace(/^https:\/\//, "").replace(/\/$/, "");
+  return `Made with SellReady: ${address}${b.ref ? `?r=${b.ref}` : ""}`;
 }
 
 /** The "works in any AI" prompt: everything after the first `---` line. */
@@ -87,7 +99,10 @@ export function briefRules(b: Brief): string {
     b.link.trim()
       ? "6. If you can open my website link, read it (and at most 3 linked pages) first and use only what it says. If you can't, say so in one line at the top."
       : "6. I gave no website link, so don't mention links or websites at the top.",
-    "Before you reply, check every post against rules 1 to 5 and fix any line that breaks one.",
+    ...(b.credit !== false
+      ? [`7. End each numbered post with this exact line on its own, after a blank line: ${creditLine(b)}`, "Don't add it to WhatsApp status lines, polls, video scripts or private messages."]
+      : []),
+    "Before you reply, check every post against these rules and fix any line that breaks one.",
   ];
   return rules.join("\n");
 }

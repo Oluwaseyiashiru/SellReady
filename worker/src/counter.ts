@@ -52,6 +52,29 @@ export class UsageCounter extends DurableObject {
     return { ok: true, left: dailyLimit - count - 1 };
   }
 
+  /** How many of today's own free packs this visitor has left. */
+  async visitorLeft(visitor: string, perVisitor: number): Promise<number> {
+    await this.rollDay();
+    return Math.max(0, perVisitor - ((await this.ctx.storage.get<number>(`v:${visitor}`)) ?? 0));
+  }
+
+  /** Takes one pack from today's allowance for an extra pack earned by sharing. */
+  async reserveExtra(dailyLimit: number): Promise<Reservation> {
+    await this.rollDay();
+    if (await this.paused()) return { ok: false, reason: "paused", left: 0 };
+    const count = (await this.ctx.storage.get<number>("count")) ?? 0;
+    if (count >= dailyLimit) return { ok: false, reason: "daily_limit", left: 0 };
+    await this.ctx.storage.put("count", count + 1);
+    return { ok: true, left: dailyLimit - count - 1 };
+  }
+
+  /** Gives an extra pack's place in today's allowance back. */
+  async refundExtra(): Promise<void> {
+    await this.rollDay();
+    const count = (await this.ctx.storage.get<number>("count")) ?? 0;
+    await this.ctx.storage.put("count", Math.max(0, count - 1));
+  }
+
   /** Gives a pack back when the AI failed before writing anything. */
   async refund(visitor: string): Promise<void> {
     await this.rollDay();
