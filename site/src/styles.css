@@ -543,6 +543,8 @@ code {
 .gets li {
   display: grid;
   grid-template-columns: 22px 1fr;
+  grid-template-rows: auto 1fr;
+  align-content: start;
   column-gap: 14px;
 }
 /* A short red bar, taken from the bars of the Business Play mark. */
@@ -942,10 +944,9 @@ textarea:focus-visible {
 .tab-list {
   display: flex;
   gap: 4px;
-  overflow-x: auto;
+  flex-wrap: wrap;
   border-bottom: 1px solid var(--border);
   margin-bottom: 24px;
-  scrollbar-width: thin;
 }
 .tab-list [role="tab"] {
   flex: none;
@@ -982,6 +983,12 @@ textarea:focus-visible {
   position: relative;
   padding-left: 44px;
   min-height: 30px;
+}
+/* A button that opens a step sits on its own line, with its note under it. */
+.steps > li > .btn:first-child {
+  display: flex;
+  width: max-content;
+  margin-bottom: 6px;
 }
 .steps > li::before {
   content: counter(step);
