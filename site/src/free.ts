@@ -35,20 +35,20 @@ const CLOSED: Record<string, string> = {
 };
 
 export async function freeStatus(me: string): Promise<FreeStatus> {
-  if (!FREE_API) return { open: false, left: 0, perVisitor: 3 };
+  if (!FREE_API) return { open: false, left: 0, perVisitor: 1 };
   try {
     const res = await fetch(`${FREE_API}/status?me=${encodeURIComponent(me)}`, { cache: "no-store" });
-    if (!res.ok) return { open: false, left: 0, perVisitor: 3, message: CLOSED.paused };
+    if (!res.ok) return { open: false, left: 0, perVisitor: 1, message: CLOSED.paused };
     const s = (await res.json()) as { open?: boolean; left?: number; reason?: string; perVisitor?: number; mine?: Mine };
     return {
       open: !!s.open,
       left: s.left ?? 0,
-      perVisitor: s.perVisitor ?? 3,
+      perVisitor: s.perVisitor ?? 1,
       mine: s.mine,
       message: s.open ? undefined : CLOSED[s.reason ?? ""] ?? CLOSED.paused,
     };
   } catch {
-    return { open: false, left: 0, perVisitor: 3, message: CLOSED.paused };
+    return { open: false, left: 0, perVisitor: 1, message: CLOSED.paused };
   }
 }
 

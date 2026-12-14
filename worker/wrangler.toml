@@ -18,9 +18,9 @@ ALLOWED_ORIGINS = "https://oluwaseyiashiru.github.io,http://localhost:5173,http:
 GEMINI_MODELS = "gemini-3.5-flash,gemini-3.1-flash-lite"
 # Free packs for everyone together per day (UTC), and per visitor per day.
 DAILY_LIMIT = "100"
-# Three free packs per visitor per day. Each friend who opens their share link,
+# One free pack per visitor per day. Each friend who opens their share link,
 # and joining the WhatsApp list, adds one extra pack (see src/leads.ts).
-PER_VISITOR_LIMIT = "3"
+PER_VISITOR_LIMIT = "1"
 # Secrets: add these in the Cloudflare dashboard, never here.
 #   GEMINI_API_KEY  Business Play's Google AI Studio key.
 #   EXPORT_TOKEN    Password for /admin, where the WhatsApp sign-up list is read.
