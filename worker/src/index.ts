@@ -49,7 +49,7 @@ const LIMITS = { name: 120, sells: 2000, link: 500, buyers: 600, voice: 300, not
 
 const MESSAGES: Record<Refusal | "not_configured" | "busy" | "failed", string> = {
   daily_limit: "Today's free packs are used up. Paste the prompt into your own AI app instead: it's free and gives the same pack.",
-  visitor_limit: "You've used today's free pack. Share your SellReady link: each friend who opens it gives you 1 more free pack. Or paste the prompt into your own AI app, which is free too.",
+  visitor_limit: "You've used today's free packs. Share your SellReady link: each friend who opens it gives you 1 more free pack. Or paste the prompt into your own AI app, which is free too.",
   paused: "The free route is resting for a little while. Paste the prompt into your own AI app instead: it's free and gives the same pack.",
   not_configured: "The free route isn't switched on yet. Paste the prompt into your own AI app instead.",
   busy: "Google's free AI is busy right now. Try again in a few minutes, or paste the prompt into your own AI app.",

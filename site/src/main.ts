@@ -508,7 +508,7 @@ function showFreeStatus(s: FreeStatus): void {
   const m = s.mine;
   if (!m) return;
   const parts = [
-    m.freeLeft > 0 ? "Today's free pack is ready." : "You've used today's free pack.",
+    m.freeLeft > 0 ? `Free packs left today: ${m.freeLeft}.` : "You've used today's free packs.",
     `Extra packs ready: ${m.bonus}.`,
     `Friends who opened your link: ${m.friends}.`,
   ];

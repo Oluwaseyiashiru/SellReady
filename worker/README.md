@@ -4,7 +4,7 @@ This small Cloudflare Worker lets people make a SellReady content pack on the we
 
 - It only writes SellReady packs. It builds the prompt itself from the skill files in this repo, so nobody can use the key as a general AI.
 - It keeps a daily cap: `DAILY_LIMIT` packs for everyone together and `PER_VISITOR_LIMIT` per visitor each day (UTC). Visitors are counted by a hash of their IP address, kept for one day.
-- Share to unlock: each browser gets its own share link (`?r=CODE`). Each friend who opens it adds 1 extra pack to that link (each friend's device counts once per link, at most 2 per connection per day, up to 20 extra packs held). Extra packs are used after the day's own free pack, and still count towards `DAILY_LIMIT`.
+- Share to unlock: each browser gets its own share link (`?r=CODE`). Each friend who opens it adds 1 extra pack to that link (each friend's device counts once per link, at most 2 per connection per day, up to 20 extra packs held). Extra packs are used after the day's own free packs, and still count towards `DAILY_LIMIT`.
 - WhatsApp list: people can leave their WhatsApp number on the site. Joining adds 1 extra pack, once. The "BusinessSense offers" tick starts unticked and is stored as "Said yes to offers". Only Business Play can read the list, at `/admin`.
 - When the cap is reached, or Google says the free limit is used up, the site moves people to the free "paste into my AI app" route.
 - Google may use what people type on its free tier to improve its products. The site says so next to the button.
