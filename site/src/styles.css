@@ -1,4 +1,9 @@
 /* SellReady — warm editorial minimal. Tokens from design-system/sellready/MASTER.md */
+
+/* Elements with the hidden attribute stay hidden, even where a class sets display. */
+[hidden] {
+  display: none !important;
+}
 :root {
   color-scheme: light dark;
   /* Business Play Ltd brand: red #E40404, white, black */
