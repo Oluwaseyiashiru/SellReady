@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SellReady: know what to post today, with the AI you already use</title>
+    <meta
+      name="description"
+      content="Give SellReady your website, flyer or a few lines about what you sell. Get back posts, captions, WhatsApp status lines, video scripts and a 7-day plan, ready to paste. Free and open source, by Business Play Limited."
+    />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B0B0B" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SellReady: know what to post today" />
+    <meta
+      property="og:description"
+      content="Turn your website, flyer or brief into posts, captions, status lines and scripts you can paste today. Works with Claude, ChatGPT and DeepSeek."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-bp" viewBox="0 0 740 560"><defs><linearGradient id="bp-g" x1="0" x2="1"><stop offset="0" stop-color="#E40404" stop-opacity=".12"/><stop offset="1" stop-color="#E40404" stop-opacity=".9"/></linearGradient></defs><rect x="0" y="0" width="107" height="560" rx="8" fill="#E40404"/><rect x="650" y="0" width="90" height="560" rx="8" fill="#E40404"/><rect x="0" y="453" width="740" height="107" rx="8" fill="#E40404"/><rect x="107" y="211" width="633" height="90" fill="#E40404"/><rect x="107" y="0" width="543" height="103" fill="url(#bp-g)"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" /></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></symbol>
+        <symbol id="i-stop" viewBox="0 0 24 24"><rect width="14" height="14" x="5" y="5" rx="2" /></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
+        <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" /></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="logo" href="#top" aria-label="SellReady by Business Play Ltd, home">
+          <svg class="logo-mark" viewBox="0 0 740 560" aria-hidden="true"><use href="#i-bp" /></svg>
+          <span class="logo-text">
+            <span class="logo-word">SellReady</span>
+            <span class="logo-by">by Business Play Ltd</span>
+          </span>
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="#make">Make posts</a>
+          <a href="#use">Use in your AI</a>
+          <a href="#help">Get help</a>
+        </nav>
+        <a
+          class="btn btn-ghost star-btn"
+          href="https://github.com/Oluwaseyiashiru/SellReady"
+          target="_blank"
+          rel="noopener"
+          aria-label="Star SellReady on GitHub (opens in a new tab)"
+        >
+          <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+          <span class="star-label">Star on GitHub</span>
+          <span class="star-count" data-star-count hidden></span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Free and open source · Made in Abuja</p>
+            <h1>Know exactly what to post today.</h1>
+            <p class="lede">
+              Give SellReady your website, flyer or a few lines about what you sell. You get back posts, captions,
+              WhatsApp status lines, video scripts and a posting plan, written for your buyers and ready to paste.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#make">
+                <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
+                Make my posts
+              </a>
+              <a class="btn btn-secondary btn-lg" href="#use">Use it in my AI</a>
+            </div>
+            <ul class="hero-ai" aria-label="Works with">
+              <li>Claude</li>
+              <li>Claude Code</li>
+              <li>ChatGPT</li>
+              <li>DeepSeek</li>
+              <li>Gemini</li>
+            </ul>
+          </div>
+          <figure class="hero-card" aria-label="Example of what SellReady writes">
+            <div class="chat-line chat-in">
+              <span class="chat-who">You</span>
+              <p>I sell small chops in Ikeja. ₦15,000 for 50 pieces, same-day delivery. What should I post this week?</p>
+            </div>
+            <div class="chat-line chat-out">
+              <span class="chat-who">SellReady</span>
+              <p><strong>WhatsApp status, Monday:</strong> Party on Saturday and the small chops still not sorted? 50 pieces, ₦15,000, delivered the same day in Ikeja. Reply CHOPS and I'll hold your slot.</p>
+              <p class="chat-more">+ 6 more posts, 2 video scripts, 10 status lines, polls and a 7-day plan</p>
+            </div>
+            <figcaption class="sr-only">An example: the owner describes their offer and SellReady replies with a ready-to-post WhatsApp status line.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="what" aria-labelledby="what-title">
+        <div class="container">
+          <h2 id="what-title">One brief in. A week of selling out.</h2>
+          <p class="section-lede">No marketing lectures. Every part is something to post or send.</p>
+          <ul class="grid-cards">
+            <li class="card"><h3>Your Brand Card</h3><p>What you sell, who buys and what they need to see, on one screen, for you to correct.</p></li>
+            <li class="card"><h3>A posting plan</h3><p>7 or 14 days, mixed so you are not selling hard every day.</p></li>
+            <li class="card"><h3>Ready posts</h3><p>For WhatsApp, Instagram, Facebook, TikTok, LinkedIn and X, each with a note on the picture to use.</p></li>
+            <li class="card"><h3>Video scripts</h3><p>Reels, TikTok and Shorts: what to say and what to show, second by second.</p></li>
+            <li class="card"><h3>Status lines and polls</h3><p>Short WhatsApp status lines that end with a reply prompt, and polls that start conversations.</p></li>
+            <li class="card"><h3>Messages to send</h3><p>To past buyers, when someone asks the price, follow-ups, and a review and referral ask.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="make" aria-labelledby="make-title">
+        <div class="container narrow">
+          <h2 id="make-title">Make your content pack</h2>
+          <p class="section-lede">Tell us about the business. Then pick how you want to run it.</p>
+
+          <form class="panel" id="brief-form" novalidate>
+            <fieldset>
+              <legend class="step"><span class="step-num" aria-hidden="true">1</span> Your business</legend>
+
+              <div class="field">
+                <label for="f-name">Business name <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="organization" required aria-describedby="f-name-err" />
+                <p class="field-error" id="f-name-err" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="f-sells">What you sell, with prices if you have them <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+                <textarea id="f-sells" name="sells" rows="4" required aria-describedby="f-sells-help f-sells-err"></textarea>
+                <p class="help" id="f-sells-help">Example: Small chops, ₦15,000 for 50 pieces, same-day delivery in Ikeja. Or paste the main text of your website or flyer.</p>
+                <p class="field-error" id="f-sells-err" hidden></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-link">Website or social page <span class="opt">(optional)</span></label>
+                  <input id="f-link" name="link" type="url" inputmode="url" autocomplete="url" placeholder="https://" aria-describedby="f-link-err" />
+                  <p class="field-error" id="f-link-err" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="f-buyers">Who buys from you <span class="opt">(optional)</span></label>
+                  <input id="f-buyers" name="buyers" type="text" />
+                </div>
+              </div>
+
+              <fieldset class="field">
+                <legend>Where you post</legend>
+                <div class="chips" id="f-platforms">
+                  <label class="chip"><input type="checkbox" name="platforms" value="WhatsApp status and channel" checked /> WhatsApp</label>
+                  <label class="chip"><input type="checkbox" name="platforms" value="Instagram" checked /> Instagram</label>
+                  <label class="chip"><input type="checkbox" name="platforms" value="Facebook" /> Facebook</label>
+                  <label class="chip"><input type="checkbox" name="platforms" value="TikTok" /> TikTok</label>
+                  <label class="chip"><input type="checkbox" name="platforms" value="LinkedIn" /> LinkedIn</label>
+                  <label class="chip"><input type="checkbox" name="platforms" value="X (Twitter)" /> X</label>
+                </div>
+              </fieldset>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="f-voice">How it should sound</label>
+                  <select id="f-voice" name="voice">
+                    <option value="Plain, friendly English">Plain, friendly English</option>
+                    <option value="Nigerian English, warm and direct">Nigerian English</option>
+                    <option value="Pidgin">Pidgin</option>
+                    <option value="A mix of English and Pidgin">English and Pidgin mix</option>
+                    <option value="Professional and calm">Professional</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="f-days">Plan length</label>
+                  <select id="f-days" name="days">
+                    <option value="7">7 days</option>
+                    <option value="14">14 days</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="f-notes">Anything else <span class="opt">(optional)</span></label>
+                <textarea id="f-notes" name="notes" rows="2" aria-describedby="f-notes-help"></textarea>
+                <p class="help" id="f-notes-help">Real deadlines, offers, delivery areas, how buyers order. SellReady never makes these up.</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="how">
+              <legend class="step"><span class="step-num" aria-hidden="true">2</span> How do you want to run it?</legend>
+              <div class="mode-switch" role="radiogroup" aria-label="How to run it">
+                <label class="mode">
+                  <input type="radio" name="mode" value="copy" checked />
+                  <span class="mode-body">
+                    <span class="mode-title">Paste into my AI app</span>
+                    <span class="mode-desc">Free. Copy one prompt into ChatGPT, Claude, DeepSeek or Gemini.</span>
+                  </span>
+                </label>
+                <label class="mode">
+                  <input type="radio" name="mode" value="key" />
+                  <span class="mode-body">
+                    <span class="mode-title">Write it here with my API key</span>
+                    <span class="mode-desc">Your posts appear on this page. The AI company charges your account a small amount for each pack.</span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="mode-panel" id="panel-copy">
+                <p>Press a button. We copy your prompt and open that app. Paste it in (hold and tap Paste on a phone) and send.</p>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" data-open="https://chatgpt.com/">
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy and open ChatGPT
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-open="https://claude.ai/new">Copy and open Claude</button>
+                  <button type="button" class="btn btn-secondary" data-open="https://chat.deepseek.com/">Copy and open DeepSeek</button>
+                  <button type="button" class="btn btn-secondary" data-open="https://gemini.google.com/app">Copy and open Gemini</button>
+                </div>
+                <details class="prompt-peek">
+                  <summary>See the prompt we copy</summary>
+                  <label class="sr-only" for="prompt-preview">The full prompt</label>
+                  <textarea id="prompt-preview" rows="10" readonly></textarea>
+                  <button type="button" class="btn btn-ghost btn-sm" id="copy-prompt">
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy prompt only
+                  </button>
+                </details>
+              </div>
+
+              <div class="mode-panel" id="panel-key" hidden>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="f-provider">AI company</label>
+                    <select id="f-provider" name="provider">
+                      <option value="anthropic">Claude (Anthropic)</option>
+                      <option value="openai">ChatGPT (OpenAI)</option>
+                      <option value="deepseek">DeepSeek</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="f-key">API key</label>
+                    <div class="key-wrap">
+                      <input id="f-key" name="key" type="password" autocomplete="off" spellcheck="false" aria-describedby="f-key-help f-key-err" />
+                      <button type="button" class="icon-btn" id="toggle-key" aria-label="Show key" aria-pressed="false">
+                        <svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg>
+                      </button>
+                    </div>
+                    <p class="help" id="f-key-help"></p>
+                    <p class="field-error" id="f-key-err" hidden></p>
+                  </div>
+                </div>
+                <div class="key-note">
+                  <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+                  <p>Your key goes straight from this browser to the AI company you picked. We have no server, so we never see it. It stays in this tab only, unless you tick the box below.</p>
+                </div>
+                <label class="check"><input type="checkbox" id="f-remember" /> Remember my key on this device</label>
+                <button type="button" class="btn btn-link" id="forget-key" hidden>Forget my saved key</button>
+                <details class="advanced">
+                  <summary>Model</summary>
+                  <div class="field">
+                    <label for="f-model">Model name</label>
+                    <input id="f-model" name="model" type="text" spellcheck="false" aria-describedby="f-model-help" />
+                    <p class="help" id="f-model-help">Leave as it is unless you know you want another model.</p>
+                  </div>
+                </details>
+                <p class="help" id="link-note" hidden></p>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary btn-lg" id="generate">
+                    <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
+                    <span>Write my content pack</span>
+                  </button>
+                </div>
+              </div>
+            </fieldset>
+            <p class="form-error" id="form-error" role="alert" tabindex="-1" hidden></p>
+          </form>
+
+          <section class="output panel" id="output" aria-labelledby="output-title" hidden>
+            <div class="output-head">
+              <h3 id="output-title">Your content pack</h3>
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="stop" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-stop" /></svg> Stop
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-output" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy all
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="download-output" disabled>
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Download
+                </button>
+              </div>
+            </div>
+            <p class="output-status" id="output-status"></p>
+            <div class="output-body prose" id="output-body" aria-live="off"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section" id="use" aria-labelledby="use-title">
+        <div class="container narrow">
+          <h2 id="use-title">Put SellReady inside the AI you use</h2>
+          <p class="section-lede">Set it up once. After that, just talk to your AI about your business.</p>
+
+          <div class="tabs" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Pick your AI">
+              <button role="tab" id="tab-claude" aria-controls="tp-claude" aria-selected="true">Claude</button>
+              <button role="tab" id="tab-code" aria-controls="tp-code" aria-selected="false" tabindex="-1">Claude Code</button>
+              <button role="tab" id="tab-chatgpt" aria-controls="tp-chatgpt" aria-selected="false" tabindex="-1">ChatGPT</button>
+              <button role="tab" id="tab-deepseek" aria-controls="tp-deepseek" aria-selected="false" tabindex="-1">DeepSeek</button>
+              <button role="tab" id="tab-other" aria-controls="tp-other" aria-selected="false" tabindex="-1">Any other AI</button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tp-claude" aria-labelledby="tab-claude" tabindex="0">
+              <p>Install SellReady as a skill. Claude then uses it every time you ask for posts or captions.</p>
+              <ol class="steps">
+                <li><a class="btn btn-primary btn-sm" href="./sellready-skill.zip" download>
+                  <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg> Download the skill</a>
+                  It saves a file called <code>sellready-skill.zip</code>. Don't unzip it.</li>
+                <li>Open <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> (or the Claude app) and sign in.</li>
+                <li>Click your name or initials at the bottom left, then <strong>Settings</strong>.</li>
+                <li>Open <strong>Capabilities</strong> and find <strong>Skills</strong>. Click <strong>Upload skill</strong> and pick the zip file.</li>
+                <li>Make sure the SellReady switch is on.</li>
+                <li>Start a new chat and type one of the prompts below.</li>
+              </ol>
+              <p class="help">Skills need a Claude plan that has skills and code execution switched on. If you can't see Skills, use the ChatGPT tab's method in Claude: it works the same way.</p>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tp-code" aria-labelledby="tab-code" tabindex="0" hidden>
+              <p>Add SellReady to your personal skills folder. It loads by itself when you ask for posts, captions or a content plan.</p>
+              <ol class="steps">
+                <li>Open a terminal (Terminal on Mac, PowerShell on Windows).</li>
+                <li>Paste this and press Enter:
+                  <div class="code-block">
+                    <pre><code id="cmd-mac">git clone https://github.com/Oluwaseyiashiru/SellReady ~/.claude/skills/sellready</code></pre>
+                    <button type="button" class="btn btn-ghost btn-sm" data-copy="cmd-mac"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy</button>
+                  </div>
+                  On Windows PowerShell use:
+                  <div class="code-block">
+                    <pre><code id="cmd-win">git clone https://github.com/Oluwaseyiashiru/SellReady "$env:USERPROFILE\.claude\skills\sellready"</code></pre>
+                    <button type="button" class="btn btn-ghost btn-sm" data-copy="cmd-win"><svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy</button>
+                  </div>
+                </li>
+                <li>Restart Claude Code, then ask: <em>"Use SellReady on my website: [link]"</em>.</li>
+              </ol>
+              <p class="help">No git? Download the skill zip from the Claude tab and unzip it into <code>~/.claude/skills/</code>.</p>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tp-chatgpt" aria-labelledby="tab-chatgpt" tabindex="0" hidden>
+              <p>Use the SellReady prompt. For one chat, paste it as your first message. To keep it, put it in a Project.</p>
+              <ol class="steps">
+                <li><button type="button" class="btn btn-primary btn-sm" data-copy-base>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy the SellReady prompt</button></li>
+                <li>Open <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> or the ChatGPT app.</li>
+                <li><strong>For one chat:</strong> paste the prompt as your first message and send it. Then send your website link, flyer photo or a few lines about what you sell.</li>
+                <li><strong>To keep it:</strong> in the left menu click <strong>New project</strong>, name it SellReady, open the project's <strong>Instructions</strong> and paste the prompt there. Every chat in that project now uses SellReady.</li>
+              </ol>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tp-deepseek" aria-labelledby="tab-deepseek" tabindex="0" hidden>
+              <ol class="steps">
+                <li><button type="button" class="btn btn-primary btn-sm" data-copy-base>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy the SellReady prompt</button></li>
+                <li>Open <a href="https://chat.deepseek.com" target="_blank" rel="noopener">chat.deepseek.com</a> or the DeepSeek app and start a new chat.</li>
+                <li>Paste the prompt and send it.</li>
+                <li>Send a few lines about what you sell, with prices. DeepSeek can't always open links, so paste the main text of your website or flyer if it asks.</li>
+              </ol>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="tp-other" aria-labelledby="tab-other" tabindex="0" hidden>
+              <p>Gemini, Copilot, Meta AI and most other chat apps work the same way.</p>
+              <ol class="steps">
+                <li><button type="button" class="btn btn-primary btn-sm" data-copy-base>
+                  <svg class="icon" aria-hidden="true"><use href="#i-copy" /></svg> Copy the SellReady prompt</button></li>
+                <li>Paste it as the first message in a new chat and send it.</li>
+                <li>Send your link, flyer or a few lines about what you sell.</li>
+              </ol>
+              <p class="help">Building your own app? The full skill is on <a href="https://github.com/Oluwaseyiashiru/SellReady" target="_blank" rel="noopener">GitHub</a> under the MIT licence.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tint" id="try" aria-labelledby="try-title">
+        <div class="container narrow">
+          <h2 id="try-title">Then type something like this</h2>
+          <ul class="prompt-list" id="prompt-list">
+            <li><span>Here's my website: [link]. What should I post this week?</span></li>
+            <li><span>This is my flyer [attach the photo]. Give me captions for Instagram and WhatsApp status.</span></li>
+            <li><span>I sell small chops in Ikeja, ₦15,000 for 50 pieces, delivery same day. Write me a 7-day plan.</span></li>
+            <li><span>Make a 14-day launch pack for my online course. Platforms: WhatsApp channel and TikTok.</span></li>
+            <li><span>Give me 30 lines I can post anytime for my cleaning business.</span></li>
+            <li><span>Write it in Pidgin.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="promise" aria-labelledby="promise-title">
+        <div class="container narrow promise">
+          <h2 id="promise-title">It never makes things up</h2>
+          <p>No invented prices, reviews, numbers, discounts or fake countdowns. Anything SellReady can't find becomes a clear <code>[PLACEHOLDER]</code> for you to fill. A post that only works because it's untrue stops working the day a buyer notices.</p>
+        </div>
+      </section>
+
+      <section class="section help-band" id="help" aria-labelledby="help-title">
+        <div class="container narrow help-inner">
+          <div>
+            <h2 id="help-title">Want help setting it up for your business?</h2>
+            <p>Chat with the Business Play team. We can set SellReady up for you, plan your posts with you, or connect it to how you already sell.</p>
+          </div>
+          <a class="btn btn-whatsapp btn-lg" id="wa-link" href="https://wa.me/2348032925957" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+            Chat on WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <img class="footer-brand" src="./businessplay-wordmark.png" width="183" height="32" alt="Business Play Ltd" loading="lazy" decoding="async" />
+        <p>SellReady is free and open source under the MIT licence. Built by Business Play Limited, Abuja, the team behind BusinessSense.</p>
+        <p><a href="https://github.com/Oluwaseyiashiru/SellReady" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://wa.me/2348032925957" target="_blank" rel="noopener">+234 803 292 5957</a></p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
