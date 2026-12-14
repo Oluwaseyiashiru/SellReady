@@ -58,7 +58,7 @@ export function makeSystemPrompt(f: SkillFiles): string {
     makeBasePrompt(f.promptFile),
     "THIS SESSION",
     "You get one reply and cannot ask questions back. Do not ask anything. Where a detail is missing, use a clear [PLACEHOLDER] and list it under \"Fill these first\". Format the whole pack in Markdown with clear headings, and use tables only for the posting plan.",
-    "If a website link is given and you have a web fetch tool, read the page (and at most 3 linked pages) before writing. If you cannot open it, say so in one line at the top and work from the details given.",
+    "STAY TRUE TO THE BRIEF. Write only from the owner's details. Do not add products, menu items, prices, customer quotes or stories, reviews, results, quality claims (like \"freshly fried\" or \"always on time\"), slots or orders left, or deadlines that the owner did not give. Where a post needs one, write a [PLACEHOLDER] and list it under \"Fill these first\", or drop that line. Before you reply, read every post and cut or replace any sentence that the owner's details don't back up.",
     "# REFERENCE: TRUTH RULES",
     f.truthRules,
     "# REFERENCE: PLATFORMS",
@@ -72,5 +72,8 @@ export function makeSystemPrompt(f: SkillFiles): string {
 
 /** The user turn for the API routes. */
 export function apiUserMessage(b: Brief): string {
-  return `${briefText(b)}\n\nWrite my full ${b.days}-day content pack now.`;
+  const link = b.link.trim()
+    ? "\n\nIf you can open my website link, read it (and at most 3 linked pages) first. If you can't, say so in one line at the top and work from what I wrote."
+    : "";
+  return `${briefText(b)}${link}\n\nWrite my full ${b.days}-day content pack now.`;
 }

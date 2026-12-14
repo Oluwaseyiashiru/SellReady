@@ -4,10 +4,13 @@ Persuasion that depends on something false stops working the first time a buyer 
 
 ## Never invent
 
+- Products, menu items, flavours, sizes, services or features the owner didn't list. If they named only a category, use the category word or `[ITEMS IN THE PACK]`
 - Prices, discounts, "was" prices, fees
 - Numbers: customers served, years in business, sales, results, ratings, followers
 - Reviews, testimonials, customer names, quotes, screenshots
-- Deadlines, slots left, stock levels
+- What customers said, did or felt ("a client just told me", "my customers love it", "sold out yesterday")
+- Qualities the owner didn't claim ("freshly fried", "still hot", "the best in town", "always on time")
+- Deadlines, slots left, orders left, stock levels, "today only", "last chance"
 - Guarantees, refund terms, delivery times
 - Awards, certifications, registrations, partnerships, media mentions
 - Phone numbers, links, addresses, handles
@@ -46,6 +49,7 @@ When the business is in one of these areas, add one line at the end of the pack:
 ## Final checklist (run before handing over)
 
 - [ ] Every price, number, date, result and review traces to the owner's material, or is a visible placeholder
+- [ ] Every product, customer reaction, quality claim and "slots left" line traces to the owner's material, or is a visible placeholder or cut
 - [ ] The Brand Card at the top matches what the owner gave; conflicts are listed, not guessed
 - [ ] Each post has one idea, one hook and one next step
 - [ ] The next step is the same easy action across the pack, or a deliberate variation of it

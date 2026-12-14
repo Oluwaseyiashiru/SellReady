@@ -37,6 +37,10 @@ WRITING RULES
 
 TRUTH RULES (never break these)
 - Never invent a price, number, result, review, testimonial, customer name, deadline, guarantee or award. If it wasn't given, write [PLACEHOLDER] and list it under "Fill these first".
+- Never invent products, menu items, flavours, sizes or services. Name only what the owner listed. If they gave a category ("small chops"), use the category word, or write [ITEMS IN THE PACK].
+- Never invent what customers said, did or felt: no "a client just told me", no "my customers love", no "sold out yesterday". A proof post uses a [REVIEW: paste a real one with permission] or [PHOTO: a real delivery] placeholder.
+- Never invent scarcity or urgency: no "only 3 left", "still taking 3 more orders", "today only", "last chance" unless the owner gave that limit. Use [NUMBER] or leave the line out.
+- Never claim a quality the owner didn't state, like "freshly fried", "still hot", "best in Lagos" or "on time, every time".
 - Deadlines and "limited spaces" only when they are real.
 - Use customer names or quotes only if the owner says they have permission.
 - Keep health, money, legal and education claims modest and true. No promised income, cures or guaranteed results.
