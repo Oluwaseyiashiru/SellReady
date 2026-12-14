@@ -1,4 +1,4 @@
-import "@fontsource-variable/bricolage-grotesque/wght.css";
+import "@fontsource-variable/archivo/wdth.css";
 import "./styles.css";
 import { basePrompt, copyPrompt, systemPrompt, apiUserMessage, type Brief } from "./prompt";
 import { PROVIDERS, FriendlyError, generate, type ProviderId } from "./providers";
@@ -161,6 +161,19 @@ function applyMode(): void {
   $("#panel-key").hidden = mode !== "key";
 }
 for (const r of $$<HTMLInputElement>('input[name="mode"]')) r.addEventListener("change", applyMode);
+
+// The API key route is for people who already have a key, so it stays tucked away until asked for.
+const keyToggle = $<HTMLButtonElement>("#show-key");
+function revealKeyMode(select: boolean): void {
+  $("#mode-key").hidden = false;
+  keyToggle.hidden = true;
+  keyToggle.setAttribute("aria-expanded", "true");
+  if (select) {
+    setMode("key");
+    $<HTMLInputElement>('input[name="mode"][value="key"]').focus();
+  }
+}
+keyToggle.addEventListener("click", () => revealKeyMode(true));
 
 // ---------- copy path ----------
 for (const btn of $$<HTMLButtonElement>("[data-open]")) {
@@ -447,8 +460,9 @@ for (const tabs of $$("[data-tabs]")) {
 }
 
 // ---------- WhatsApp help link with a starter message ----------
-const wa = $<HTMLAnchorElement>("#wa-link");
-wa.href = `https://wa.me/2348032925957?text=${encodeURIComponent("Hello Business Play, I'd like help setting up SellReady for my business.")}`;
+for (const wa of $$<HTMLAnchorElement>("[data-wa]")) {
+  wa.href = `https://wa.me/2348032925957?text=${encodeURIComponent("Hello Business Play, I'd like help setting up SellReady for my business.")}`;
+}
 
 // ---------- GitHub star count (optional, fails quietly) ----------
 async function loadStars(): Promise<void> {
@@ -490,6 +504,11 @@ function setupFree(): void {
 
 // ---------- start ----------
 restoreBrief();
+try {
+  if (Object.keys(PROVIDERS).some((p) => localStorage.getItem(KEY_STORE + p) !== null)) revealKeyMode(false);
+} catch {
+  /* storage off */
+}
 setupFree();
 applyMode();
 applyProvider();

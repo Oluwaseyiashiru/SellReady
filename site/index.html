@@ -73,7 +73,6 @@
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div>
-            <p class="eyebrow">Free and open source · Made in Abuja</p>
             <h1>Know exactly what to post today.</h1>
             <p class="lede">
               Give SellReady your website, flyer or a few lines about what you sell. You get back posts, captions,
@@ -86,25 +85,20 @@
               </a>
               <a class="btn btn-secondary btn-lg" href="#use">Use it in my AI</a>
             </div>
-            <ul class="hero-ai" aria-label="Works with">
-              <li>Claude</li>
-              <li>Claude Code</li>
-              <li>ChatGPT</li>
-              <li>DeepSeek</li>
-              <li>Gemini</li>
-            </ul>
+            <p class="hero-note">Works with Claude, ChatGPT, DeepSeek, Gemini and Claude Code. Free and open source, made in Abuja.</p>
           </div>
-          <figure class="hero-card" aria-label="Example of what SellReady writes">
-            <div class="chat-line chat-in">
-              <span class="chat-who">You</span>
-              <p>I sell small chops in Ikeja. ₦15,000 for 50 pieces, same-day delivery. What should I post this week?</p>
+          <figure class="status-phone">
+            <div class="status-screen">
+              <div class="status-bars" aria-hidden="true"><span class="done"></span><span class="now"></span><span></span><span></span></div>
+              <div class="status-head">
+                <span class="status-avatar" aria-hidden="true">MT</span>
+                <span class="status-who"><strong>Mama Tee Small Chops</strong><span>Today, 7:02 AM</span></span>
+              </div>
+              <p class="status-text">Party on Saturday and the small chops still not sorted?</p>
+              <p class="status-sub">50 pieces, ₦15,000, delivered the same day in Ikeja. Reply CHOPS and I'll hold your slot.</p>
+              <div class="status-reply" aria-hidden="true">Reply</div>
             </div>
-            <div class="chat-line chat-out">
-              <span class="chat-who">SellReady</span>
-              <p><strong>WhatsApp status, Monday:</strong> Party on Saturday and the small chops still not sorted? 50 pieces, ₦15,000, delivered the same day in Ikeja. Reply CHOPS and I'll hold your slot.</p>
-              <p class="chat-more">+ 6 more posts, 2 video scripts, 10 status lines, polls and a 7-day plan</p>
-            </div>
-            <figcaption class="sr-only">An example: the owner describes their offer and SellReady replies with a ready-to-post WhatsApp status line.</figcaption>
+            <figcaption>A WhatsApp status from a 7-day pack, written from three lines about the business.</figcaption>
           </figure>
         </div>
       </section>
@@ -113,13 +107,13 @@
         <div class="container">
           <h2 id="what-title">One brief in. A week of selling out.</h2>
           <p class="section-lede">No marketing lectures. Every part is something to post or send.</p>
-          <ul class="grid-cards">
-            <li class="card"><h3>Your Brand Card</h3><p>What you sell, who buys and what they need to see, on one screen, for you to correct.</p></li>
-            <li class="card"><h3>A posting plan</h3><p>7 or 14 days, mixed so you are not selling hard every day.</p></li>
-            <li class="card"><h3>Ready posts</h3><p>For WhatsApp, Instagram, Facebook, TikTok, LinkedIn and X, each with a note on the picture to use.</p></li>
-            <li class="card"><h3>Video scripts</h3><p>Reels, TikTok and Shorts: what to say and what to show, second by second.</p></li>
-            <li class="card"><h3>Status lines and polls</h3><p>Short WhatsApp status lines that end with a reply prompt, and polls that start conversations.</p></li>
-            <li class="card"><h3>Messages to send</h3><p>To past buyers, when someone asks the price, follow-ups, and a review and referral ask.</p></li>
+          <ul class="gets">
+            <li><h3>Your Brand Card</h3><p>What you sell, who buys and what they need to see, on one screen, for you to correct.</p></li>
+            <li><h3>A posting plan</h3><p>7 or 14 days, mixed so you are not selling hard every day.</p></li>
+            <li><h3>Ready posts</h3><p>For WhatsApp, Instagram, Facebook, TikTok, LinkedIn and X, each with a note on the picture to use.</p></li>
+            <li><h3>Video scripts</h3><p>Reels, TikTok and Shorts: what to say and what to show, second by second.</p></li>
+            <li><h3>Status lines and polls</h3><p>Short WhatsApp status lines that end with a reply prompt, and polls that start conversations.</p></li>
+            <li><h3>Messages to send</h3><p>To past buyers, when someone asks the price, follow-ups, and a review and referral ask.</p></li>
           </ul>
         </div>
       </section>
@@ -214,13 +208,18 @@
                     <span class="mode-desc">Free. Copy one prompt into ChatGPT, Claude, DeepSeek or Gemini.</span>
                   </span>
                 </label>
-                <label class="mode">
+                <label class="mode" id="mode-key" hidden>
                   <input type="radio" name="mode" value="key" />
                   <span class="mode-body">
                     <span class="mode-title">Write it here with my API key</span>
                     <span class="mode-desc">Your posts appear on this page. The AI company charges your account a small amount for each pack.</span>
                   </span>
                 </label>
+              </div>
+
+              <div class="mode-extra">
+                <button type="button" class="btn-link key-toggle" id="show-key" aria-controls="mode-key" aria-expanded="false">I have my own AI key</button>
+                <p class="help">Not sure which to pick? <a data-wa href="https://wa.me/2348032925957" target="_blank" rel="noopener">Chat with Business Play on WhatsApp</a> and we'll walk you through it.</p>
               </div>
 
               <div class="mode-panel" id="panel-free" hidden>
@@ -437,7 +436,7 @@
             <h2 id="help-title">Want help setting it up for your business?</h2>
             <p>Chat with the Business Play team. We can set SellReady up for you, plan your posts with you, or connect it to how you already sell.</p>
           </div>
-          <a class="btn btn-whatsapp btn-lg" id="wa-link" href="https://wa.me/2348032925957" target="_blank" rel="noopener">
+          <a class="btn btn-whatsapp btn-lg" id="wa-link" data-wa href="https://wa.me/2348032925957" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
             Chat on WhatsApp
           </a>
