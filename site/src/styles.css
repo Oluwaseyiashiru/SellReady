@@ -392,14 +392,17 @@ code {
 .status-phone {
   margin: 0;
   justify-self: center;
-  width: min(100%, 340px);
+  /* 315px wide at 9:16 is 560px tall. Sizing by width, not max-height,
+     keeps the phone and its caption on one centre line. */
+  width: min(100%, 315px);
   display: grid;
+  justify-items: center;
   gap: 14px;
 }
 .status-screen {
   position: relative;
+  width: 100%;
   aspect-ratio: 9 / 16;
-  max-height: 560px;
   background: var(--primary);
   color: #ffffff;
   border: 10px solid #000000;
