@@ -4,7 +4,7 @@
 
 SellReady is a free, open-source skill for Claude that turns what a business already has into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM scripts and a 7 or 14 day posting plan. It's written for small and growing businesses, with WhatsApp, Instagram, TikTok, Facebook, LinkedIn and X built in.
 
-**Try it in your browser:** [SellReady web page](https://claude.ai/artifact/1ti3ibiQdCVaCzc6NTmXhE). Type what you sell and get your posts on the spot.
+**Try it in your browser:** [SellReady website](https://oluwaseyiashiru.github.io/SellReady/). Type what you sell, then paste the prompt into your own AI app or write the pack right on the page.
 
 
 No marketing lectures. You get words you can copy, paste and post, in your voice, for your buyers.
