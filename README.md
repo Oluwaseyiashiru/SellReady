@@ -4,6 +4,9 @@
 
 SellReady is a free, open-source skill for Claude that turns what a business already has into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM scripts and a 7 or 14 day posting plan. It's written for small and growing businesses, with WhatsApp, Instagram, TikTok, Facebook, LinkedIn and X built in.
 
+**Try it in your browser:** [SellReady web page](https://claude.ai/artifact/1ti3ibiQdCVaCzc6NTmXhE). Type what you sell and get your posts on the spot.
+
+
 No marketing lectures. You get words you can copy, paste and post, in your voice, for your buyers.
 
 Built by Business Play Limited, Abuja, the team behind BusinessSense.
@@ -53,6 +56,9 @@ git clone https://github.com/Oluwaseyiashiru/sellready ~/.claude/skills/sellread
 ```
 Restart Claude Code. The skill loads when you ask for posts, captions or a content plan.
 
+### ChatGPT, DeepSeek, Gemini or any other AI
+Open `prompts/sellready-prompt.md`, copy everything under the line, paste it as your first message, then send your business details. In a ChatGPT GPT or Project, paste it into the Instructions box instead.
+
 ## Try it
 
 - "Here's my website: [link]. What should I post this week?"
@@ -73,12 +79,12 @@ references/niches.md          18 niche playbooks and a fallback
 references/truth-rules.md     What never to invent, and the final checklist
 templates/brand-card.md       The intake sheet
 templates/content-pack.md     The output structure and pack sizes
-examples/get-in-business.md   A full example pack for a real programme
+prompts/sellready-prompt.md   The same rules as one prompt for ChatGPT, DeepSeek or any AI
 ```
 
 ## Want help using it?
 
-SellReady is free. If you'd rather have someone build your offer, your sales routine and your first customers with you, BusinessSense runs programmes for owners at every stage. Reach us on [ADD BUSINESSSENSE WHATSAPP OR WEBSITE].
+SellReady is free. If you'd rather have someone build your offer, your sales routine and your first customers with you, BusinessSense runs programmes for owners at every stage. Chat with Business Play on WhatsApp: [+234 803 292 5957](https://wa.me/2348032925957).
 
 ## License
 
