@@ -1,0 +1,25 @@
+{
+  "name": "sellready-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The SellReady website: make ready-to-post sales content with the AI you already use.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/build-skill-zip.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}
