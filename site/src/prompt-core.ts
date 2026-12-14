@@ -70,10 +70,29 @@ export function makeSystemPrompt(f: SkillFiles): string {
   ].join("\n\n");
 }
 
+/**
+ * Strict rules repeated at the end of the owner's message, where models
+ * follow them best. They stop the pack inventing items, customer reactions,
+ * deliveries, quality claims and scarcity.
+ */
+export function briefRules(b: Brief): string {
+  const sells = b.sells.trim().replace(/\s+/g, " ");
+  const rules = [
+    "RULES FOR THIS PACK (follow every one)",
+    `1. What I sell is exactly this: "${sells}". Do not name any item, flavour, variety, size or service that isn't written there. If you need to show the range, write [ITEMS IN THE PACK].`,
+    "2. Do not write anything a customer said, did or felt, and no story about an order you just packed, a place you delivered to, or a big order you finished. Proof posts use [PHOTO: ...] or [REVIEW: paste a real one with permission].",
+    "3. Do not say how many slots, orders or items are left, and no \"today only\" or \"last chance\", unless I wrote it above.",
+    "4. Do not call my product the best, freshest, hottest or tastiest, and don't promise it arrives hot or on time, unless I wrote that above.",
+    "5. Every price, number, place and time must come from what I wrote above. Anything else is a [PLACEHOLDER] listed under \"Fill these first\".",
+    b.link.trim()
+      ? "6. If you can open my website link, read it (and at most 3 linked pages) first and use only what it says. If you can't, say so in one line at the top."
+      : "6. I gave no website link, so don't mention links or websites at the top.",
+    "Before you reply, check every post against rules 1 to 5 and fix any line that breaks one.",
+  ];
+  return rules.join("\n");
+}
+
 /** The user turn for the API routes. */
 export function apiUserMessage(b: Brief): string {
-  const link = b.link.trim()
-    ? "\n\nIf you can open my website link, read it (and at most 3 linked pages) first. If you can't, say so in one line at the top and work from what I wrote."
-    : "";
-  return `${briefText(b)}${link}\n\nWrite my full ${b.days}-day content pack now.`;
+  return `${briefText(b)}\n\n${briefRules(b)}\n\nWrite my full ${b.days}-day content pack now.`;
 }
