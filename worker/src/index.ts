@@ -17,6 +17,7 @@
 import promptFile from "../../prompts/sellready-prompt.md";
 import platforms from "../../references/platforms.md";
 import hooks from "../../references/hooks-and-formulas.md";
+import hooksByAim from "../../references/hooks-by-aim.md";
 import truthRules from "../../references/truth-rules.md";
 import niches from "../../references/niches.md";
 import { apiUserMessage, makeSystemPrompt, type Brief } from "../../site/src/prompt-core";
@@ -41,7 +42,7 @@ interface Env {
   EXPORT_TOKEN?: string;
 }
 
-const SYSTEM = makeSystemPrompt({ promptFile, platforms, hooks, truthRules, niches });
+const SYSTEM = makeSystemPrompt({ promptFile, platforms, hooks, hooksByAim, truthRules, niches });
 
 // Same values as the checkboxes on the site.
 const PLATFORMS = ["WhatsApp status and channel", "Instagram", "Facebook", "TikTok", "LinkedIn", "X (Twitter)"];

@@ -6,6 +6,7 @@ export interface SkillFiles {
   promptFile: string;
   platforms: string;
   hooks: string;
+  hooksByAim: string;
   truthRules: string;
   niches: string;
 }
@@ -73,6 +74,8 @@ export function makeSystemPrompt(f: SkillFiles): string {
     "STAY TRUE TO THE BRIEF. Write only from the owner's details. Do not add products, menu items, prices, customer quotes or stories, reviews, results, quality claims (like \"freshly fried\" or \"always on time\"), slots or orders left, deadlines, promises of what followers get (like \"menu updates\" or \"weekly deals\"), or guesses about a buyer's life (like \"hope your party went well\") that the owner did not give. Where a post needs one, write a [PLACEHOLDER] and list it under \"Fill these first\", or drop that line. Before you reply, read every post and cut or replace any sentence that the owner's details don't back up.",
     "# REFERENCE: TRUTH RULES",
     f.truthRules,
+    "# REFERENCE: HOOKS BY AIM",
+    f.hooksByAim,
     "# REFERENCE: PLATFORMS",
     f.platforms,
     "# REFERENCE: HOOKS AND FORMULAS",
