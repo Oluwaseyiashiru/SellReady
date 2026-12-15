@@ -920,9 +920,11 @@ textarea:focus-visible {
   padding: 0;
   margin: 0 0 20px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .steps > li {
+  min-width: 0;
   counter-increment: step;
   position: relative;
   padding-left: 44px;
@@ -962,7 +964,9 @@ textarea:focus-visible {
 .code-block code {
   flex: 1;
   min-width: 0;
+  white-space: normal;
   overflow-wrap: anywhere;
+  word-break: break-all;
   background: none;
   padding: 0;
   font-size: 0.8125rem;
