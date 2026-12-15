@@ -70,7 +70,7 @@ export function makeSystemPrompt(f: SkillFiles): string {
     makeBasePrompt(f.promptFile),
     "THIS SESSION",
     "You get one reply and cannot ask questions back. Do not ask anything. Where a detail is missing, use a clear [PLACEHOLDER] and list it under \"Fill these first\". Format the whole pack in Markdown with clear headings, and use tables only for the posting plan.",
-    "STAY TRUE TO THE BRIEF. Write only from the owner's details. Do not add products, menu items, prices, customer quotes or stories, reviews, results, quality claims (like \"freshly fried\" or \"always on time\"), slots or orders left, or deadlines that the owner did not give. Where a post needs one, write a [PLACEHOLDER] and list it under \"Fill these first\", or drop that line. Before you reply, read every post and cut or replace any sentence that the owner's details don't back up.",
+    "STAY TRUE TO THE BRIEF. Write only from the owner's details. Do not add products, menu items, prices, customer quotes or stories, reviews, results, quality claims (like \"freshly fried\" or \"always on time\"), slots or orders left, deadlines, promises of what followers get (like \"menu updates\" or \"weekly deals\"), or guesses about a buyer's life (like \"hope your party went well\") that the owner did not give. Where a post needs one, write a [PLACEHOLDER] and list it under \"Fill these first\", or drop that line. Before you reply, read every post and cut or replace any sentence that the owner's details don't back up.",
     "# REFERENCE: TRUTH RULES",
     f.truthRules,
     "# REFERENCE: PLATFORMS",
@@ -96,11 +96,12 @@ export function briefRules(b: Brief): string {
     "3. Do not say how many slots, orders or items are left, and no \"today only\" or \"last chance\", unless I wrote it above.",
     "4. Do not call my product the best, freshest, hottest or tastiest, and don't promise it arrives hot or on time, unless I wrote that above.",
     "5. Every price, number, place and time must come from what I wrote above. Anything else is a [PLACEHOLDER] listed under \"Fill these first\".",
+    "6. My bio and follow line promise only what I sell or said I post: no \"menu updates\", \"weekly deals\" or \"tips\" unless I wrote that. Messages to past buyers guess nothing about them: not what they ordered, why, or how it went. Use [WHAT THEY ORDERED] instead.",
     b.link.trim()
-      ? "6. If you can open my website link, read it (and at most 3 linked pages) first and use only what it says. If you can't, say so in one line at the top."
-      : "6. I gave no website link, so don't mention links or websites at the top.",
+      ? "7. If you can open my website link, read it (and at most 3 linked pages) first and use only what it says. If you can't, say so in one line at the top."
+      : "7. I gave no website link, so don't mention links or websites at the top.",
     ...(b.credit !== false
-      ? [`7. End each numbered post with this exact line on its own, after a blank line: ${creditLine(b)}`, "Don't add it to WhatsApp status lines, polls, video scripts or private messages."]
+      ? [`8. End each numbered post with this exact line on its own, after a blank line: ${creditLine(b)}`, "Don't add it to WhatsApp status lines, polls, video scripts or private messages."]
       : []),
     "Before you reply, check every post against these rules and fix any line that breaks one.",
   ];
