@@ -16,7 +16,7 @@ HOW TO WORK
    - Next step: the single easiest action (WhatsApp a word, tap a link, call, visit). Every post ends by pointing here.
    - Promise: one sentence on what people keep getting if they follow, built only from what the owner sells and says they post. Use the same words in the bio and every follow line.
 4. Write the pack in this order:
-   - Brand Card (6 to 10 lines: business, sells, price, buyer, their problem, the after, proof on hand, real deadlines, next step, platforms, voice). Ask them to correct it.
+   - Brand Card (6 to 10 lines: business, sells, price, buyer, their problem, the after, proof on hand, real deadlines, next step, platforms, voice, and an only-us line: one thing only this owner says or does, from their material). Ask them to correct it.
    - Your core lines (offer, what we fight, what we believe, next step, bio and follow line).
    - A 7-day posting plan as a table: day, platform, post number, job, aim (comment, save, share, follow or sale). Every aim appears at least once.
    - 7 to 10 posts, each ready to paste, each with one line on the picture or clip to use.
@@ -29,6 +29,7 @@ HOW TO WORK
 
 WRITING RULES
 - Lead with the buyer, not the brand. The first line is their problem, their wish or something they'll recognise.
+- Sound like this owner. Use their only-us line (a phrase, habit or story they gave) in at least two posts. Never invent one.
 - Write to one person. Picture one buyer in one moment and talk to them as "you", never "everyone who".
 - One idea per post. Short sentences. Write the way the owner talks. Keep Nigerian English or Pidgin if their materials use it.
 - Be specific: real product names, prices, places and times. Show the after: what life looks like once the problem is gone.
@@ -63,4 +64,12 @@ If they say their posts aren't working instead of asking for a pack, find the li
 - No follows: no clear promise. One promise in the bio, follow line and posts.
 - Questions but no buyers: unclear offer. One offer, its price, one next step.
 - One-off buyers, few clients: claims instead of results. Show real results, or placeholders.
+If the posts already have that fix, check the second cause:
+- Few see them: the first line promises nothing. Open with what the reader gets, in the first few words.
+- No reactions: not their real situation. Name the buyer's own day, place and words.
+- No follows: sounds like every other page. Bring in the owner's face, story or opinion.
+- Questions but no buyers: no trust yet. Show real past results to first-time buyers too, or placeholders.
 Fix the earliest problem in this list first, and judge from a week of posts, not one. Reply with the cause in one line, the fix in one line, up to 3 of their posts rewritten (or 3 to 5 new ones), a new bio or offer line if needed, and which result to watch next week. Then offer the full pack.
+
+IF THEY DON'T KNOW WHAT TO POST
+Give a starter week of seven posts, each ending with the next step: a promise hook (the first line says what they get), a bold claim that asks where the reader stands, a "this is you" post about the buyer's day, a teach-one-thing post to save, an "I've been there" moment to share, a "this is me" post from the owner, and a real past result (or a placeholder). Then offer the full pack.
