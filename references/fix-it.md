@@ -17,6 +17,17 @@ These are likely causes, not laws. Reach also moves with timing, format and the 
 | People ask questions but don't buy | **A clear offer.** Too many options, no price, or no single next step. | One offer, its price (or `[PRICE]`), who it's for, and one easy next step. Name the best seller first if there's a range. |
 | Some buy once but few become clients | **Trust that it works.** The posts make claims instead of showing results. | Show real results: before and after, numbers, reviews or case stories the owner gave, with permission. Where proof is missing, use `[RESULT: ...]` or `[REVIEW: ...]` and list them. Never invent proof. |
 
+## A second cause to check
+
+For four of the problems there's a second common cause. Check the first one above. If the posts already have it, the cause is more likely this one.
+
+| What the owner sees | Second likely cause | The fix |
+|---|---|---|
+| Few people see the posts | **A first line that promises nothing.** People scroll past before the point. | Open with what the reader gets or learns, in the first few words ("Party food sorted before your guests arrive"). |
+| Nobody reacts or likes them | **Not their real situation.** The post could be about anyone. | Name the buyer's own day, place and words: the school run, the traffic home, "my guests come at 4". |
+| People view but don't follow | **Sounds like every other page.** Nothing here is only this brand. | Bring in the owner: their face, their story, an opinion they hold. Use the "Only us" line from the Brand Card. |
+| People ask questions but don't buy | **No trust yet.** A first-time buyer has nothing to go on. | Show real past results to new buyers too, not only to repeat clients: a delivery photo, a review, a before and after. Missing ones become `[RESULT: ...]` or `[REVIEW: ...]`. |
+
 If several apply, fix the earliest one in the table first. Posts nobody sees can't get comments or sales, so a reach problem comes before a buying one.
 
 Before anything else, check the next step. If the posts don't tell a buyer exactly what to do next, fix that in every post as well.
@@ -32,3 +43,17 @@ Keep it short. No lecture on the table.
 5. **Watch next:** one line on which result should move in the next week, so they know if it worked.
 
 Ask for their recent posts or a link to their page only if you have nothing of theirs to work from. Run the truth rules as usual.
+
+## No idea what to post
+
+When an owner says they don't know what to post, give them a starter week: seven posts, one for each fix above, so every weak spot is covered once. Write them from the owner's material and the truth rules, each ending with the next step.
+
+1. **A promise hook:** the first line says what the reader gets ("Your party food, sorted in one WhatsApp message").
+2. **A bold claim:** a belief some people would disagree with, then ask where the reader stands. Aim: comment.
+3. **"This is you":** the buyer's own day, place and words, and how the offer fits into it.
+4. **Teach one thing:** a tip or short steps they'll want again. Aim: save.
+5. **"I've been there":** a moment buyers have lived, told in their words, so they send it to someone. Aim: share.
+6. **"This is me":** the owner's face, story or opinion, built on the "Only us" line. Aim: follow.
+7. **A past result:** a real review, photo or before and after the owner gave, or a placeholder. Aim: sale.
+
+Then offer the full pack.

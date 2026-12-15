@@ -3,7 +3,7 @@ name: sellready
 description: "Turns what a business already has (a website link, a product flyer or photo, a PDF, or a short brief) into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM and follow-up scripts, and a 7 or 14 day posting plan, fitted to the brand's niche and platforms. Use whenever someone says 'what should I post', 'write posts for my business', 'help me sell this', 'give me captions', 'marketing for my product', 'I have a flyer, make content', 'content plan', 'WhatsApp status ideas', 'sales scripts', or shares a site, flyer or brief and wants words that sell. Also use it when someone says their posts aren't working ('people view but nobody buys', 'no comments', 'no followers'): it names the likely cause and rewrites the posts. Output is copy to paste, not a lecture."
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Business Play Limited"
 ---
 
@@ -69,6 +69,7 @@ Rules for every piece:
 - **Write to one person.** Picture one buyer in one moment and talk to them as "you". Never "everyone who" or "all our customers".
 - **One idea per post.** One hook, one point, one next step.
 - **One aim per post.** Each post aims for one response and is built for it: a **comment** (take a side and ask where they stand), a **save** (a small win or steps they'll want again), a **share** (a moment readers have lived, in their words), a **follow** (the promise), or a **sale** (one offer, one next step). Label the aim in the plan, and cover every aim at least once a week.
+- **Sound like this owner.** Use the Brand Card's "Only us" line (their phrase, habit or story) in at least two posts, so the page couldn't belong to anyone else. Never invent one.
 - **Results win clients.** Posts aimed at a sale lean on real results the owner gave (before and after, numbers, reviews), not on claims about quality. Where proof is missing, use a placeholder.
 - **Specific beats clever.** Real numbers, real names of products, real places, real times. Replace "quality service" with what the service actually does.
 - **Show the after.** Describe what life looks like once the problem is gone ("sell the destination, not the plane").
@@ -99,6 +100,8 @@ Deliver the pack in chat (or as a document if the user asks, or if it runs past 
 ## Fix-it mode
 
 When the owner says their posts aren't working, don't write a full pack first. Open `references/fix-it.md`, match what they see (no views, no comments, no saves, no buyers and so on) to the likely cause, and hand back the short fix it describes: the cause in a line, the fix in a line, and rewritten posts. Offer the full pack after.
+
+If the owner says they have **no idea what to post**, give the starter week at the end of `references/fix-it.md`: seven posts, one per fix.
 
 ## Variations users ask for
 

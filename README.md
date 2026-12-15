@@ -28,7 +28,7 @@ Share a link, a flyer photo, a PDF or a few lines about what you sell. SellReady
 - **A statement bank:** standalone lines you can post any day
 - **Fill these first:** anything the skill couldn't find (a price, a number, a date) is left as a clear placeholder. It never makes them up.
 
-**Posts not working?** Tell SellReady what you see, like "people view but nobody buys" or "no one comments". It names the likely cause and rewrites your posts to fix it.
+**Posts not working?** Tell SellReady what you see, like "people view but nobody buys" or "no one comments". It names the likely cause and rewrites your posts to fix it. No idea what to post? Say so, and it gives you a starter week of seven posts.
 
 ## Why it works
 
