@@ -76,6 +76,7 @@ Open `prompts/sellready-prompt.md`, copy everything under the line, paste it as 
 SKILL.md                      How Claude runs the skill, step by step
 references/psychology.md      17 principles, evidence ratings, rules and sources
 references/hooks-and-formulas.md  Offer lines, hooks, caption shapes, polls, scripts, launch arc
+references/hooks-by-aim.md        21 more hook types, matched to each post's aim
 references/platforms.md       How to write for each platform
 references/niches.md          18 niche playbooks and a fallback
 references/truth-rules.md     What never to invent, and the final checklist

@@ -3,7 +3,7 @@ name: sellready
 description: "Turns what a business already has (a website link, a product flyer or photo, a PDF, or a short brief) into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM and follow-up scripts, and a 7 or 14 day posting plan, fitted to the brand's niche and platforms. Use whenever someone says 'what should I post', 'write posts for my business', 'help me sell this', 'give me captions', 'marketing for my product', 'I have a flyer, make content', 'content plan', 'WhatsApp status ideas', 'sales scripts', or shares a site, flyer or brief and wants words that sell. Also use it when someone says their posts aren't working ('people view but nobody buys', 'no comments', 'no followers'): it names the likely cause and rewrites the posts. Output is copy to paste, not a lecture."
 license: MIT
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Business Play Limited"
 ---
 
@@ -48,7 +48,7 @@ Open `references/niches.md` and pick the closest niche (or two). It tells you wh
 
 Open `references/psychology.md`. Pick 4 to 6 principles that fit this offer and the proof the owner actually has. Use the selection guide at the top of that file. Each principle comes with the rule for using it honestly.
 
-Then open `references/hooks-and-formulas.md` for hook formulas, caption shapes, offer statements, poll rules and script shapes.
+Then open `references/hooks-and-formulas.md` for hook formulas, caption shapes, offer statements, poll rules and script shapes. For more hook types, matched to each post's aim and with the truth limits for result, case study, experiment and prediction hooks, open `references/hooks-by-aim.md`.
 
 Build these four things before writing any post. They are the spine of the pack:
 
