@@ -1,4 +1,3 @@
-import "@fontsource-variable/archivo/wdth.css";
 import "./styles.css";
 import { basePrompt, copyPrompt, systemPrompt, apiUserMessage, type Brief } from "./prompt";
 import { PROVIDERS, FriendlyError, generate, type ProviderId } from "./providers";

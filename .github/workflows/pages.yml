@@ -29,9 +29,18 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run build
+      # The live site is now https://oluwaseyiashiru.com/sellready/ (copied from
+      # site/dist into the oluwaseyiashiru.com repo). This GitHub Pages address
+      # only sends visitors there, keeping ?r= share codes, and still serves
+      # the skill zip for old download links.
+      - run: |
+          mkdir -p ../pages-out
+          cp redirect/index.html ../pages-out/index.html
+          cp redirect/index.html ../pages-out/404.html
+          cp dist/sellready-skill.zip ../pages-out/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site/dist
+          path: pages-out
 
   deploy:
     needs: build

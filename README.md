@@ -4,7 +4,7 @@
 
 SellReady is a free, open-source skill for Claude that turns what a business already has into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM scripts and a 7 or 14 day posting plan. It's written for small and growing businesses, with WhatsApp, Instagram, TikTok, Facebook, LinkedIn and X built in.
 
-**Try it in your browser:** [SellReady website](https://oluwaseyiashiru.github.io/SellReady/). Type what you sell, then paste the prompt into your own AI app or write the pack right on the page.
+**Try it in your browser:** [SellReady website](https://oluwaseyiashiru.com/sellready/). Type what you sell, then paste the prompt into your own AI app or write the pack right on the page.
 
 
 No marketing lectures. You get words you can copy, paste and post, in your voice, for your buyers.
@@ -81,6 +81,10 @@ templates/brand-card.md       The intake sheet
 templates/content-pack.md     The output structure and pack sizes
 prompts/sellready-prompt.md   The same rules as one prompt for ChatGPT, DeepSeek or any AI
 ```
+
+## Website
+
+The website lives at [oluwaseyiashiru.com/sellready](https://oluwaseyiashiru.com/sellready/). Its source is `site/`. To update it, run `npm run build` in `site/` and copy everything in `site/dist` into the `sellready/` folder of the oluwaseyiashiru.com repo. The old GitHub Pages address now sends visitors to the new one.
 
 ## Want help using it?
 

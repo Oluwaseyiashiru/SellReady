@@ -25,7 +25,7 @@ export interface Brief {
   ref?: string;
 }
 
-export const SITE_URL = "https://oluwaseyiashiru.github.io/SellReady/";
+export const SITE_URL = "https://oluwaseyiashiru.com/sellready/";
 
 /** The line at the end of each post. Short, with the owner's share code when there is one. */
 export function creditLine(b: Brief): string {

@@ -1,119 +1,67 @@
-/* SellReady. Business Play red, white and black, set in Archivo.
-   The one loud element is the WhatsApp status in the hero; everything else stays quiet. */
+/* SellReady on oluwaseyiashiru.com. The site's own stylesheet (site.css) loads first and
+   sets the palette, fonts, buttons, header and footer, with day and night. These rules only
+   add what SellReady's form and pack need, in the same navy, ice blue and gold. */
 
 /* Elements with the hidden attribute stay hidden, even where a class sets display. */
 [hidden] {
   display: none !important;
 }
 :root {
-  color-scheme: light dark;
-  /* Business Play Ltd brand: red #E40404, white, black */
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #efefed;
-  --text: #000000;
-  --muted: #4d4d4d;
-  --border: #d6d6d3;
-  --primary: #e40404;
-  --primary-hover: #b80000;
-  --primary-ink: #b80000;
-  --on-primary: #ffffff;
-  --primary-soft: #fdecec;
+  /* SellReady's names, pointed at the site's colours so they follow day and night. */
+  --text: var(--ink);
+  --surface-2: color-mix(in srgb, var(--ice) 55%, var(--bg));
+  --border: var(--rule);
+  --primary: var(--ink);
+  --primary-hover: var(--ink);
+  --primary-ink: var(--gold-ink);
+  --on-primary: var(--bg);
+  --primary-soft: color-mix(in srgb, var(--gold) 16%, var(--bg));
   --error: #b42318;
-  --focus: #1d4ed8;
+  --focus: var(--gold);
   --wa: #0b7a43;
   --wa-hover: #096637;
 
-  --font-head: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-head: var(--display);
+  --font-body: var(--body);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 22px;
   --shadow: none;
   --dur-fast: 150ms;
   --dur: 220ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #121212;
-    --surface-2: #1a1a1a;
-    --text: #ffffff;
-    --muted: #b8b8b8;
-    --border: #383838;
-    --primary: #e40404;
-    --primary-hover: #c40303;
-    --primary-ink: #ff5a52;
-    --on-primary: #ffffff;
-    --primary-soft: #2a1212;
-    --error: #ff8a80;
-    --focus: #7fb3ff;
-    --shadow: none;
-  }
+:root[data-theme="dark"] {
+  --surface-2: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  --error: #ff8a80;
 }
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-2: color-mix(in srgb, var(--ink) 6%, var(--bg));
+    --error: #ff8a80;
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 120px;
 }
 
-body {
-  margin: 0;
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--text);
-  font: 400 16px/1.6 var(--font-body);
-  font-stretch: 100%;
-  -webkit-font-smoothing: antialiased;
+.sr-app h2 {
+  font-size: clamp(1.9rem, 3.4vw + 0.8rem, 3rem);
+  margin: 0 0 0.4em;
 }
-
-h1,
-h2,
-h3 {
-  font-family: var(--font-head);
-  font-stretch: 118%;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+.sr-app h3 {
+  font-size: 1.2rem;
   margin: 0 0 0.5em;
-  text-wrap: balance;
 }
-h1 {
-  font-size: clamp(2.5rem, 6vw + 0.5rem, 4.5rem);
-  font-weight: 850;
-  font-stretch: 125%;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-}
-h2 {
-  font-size: clamp(1.75rem, 3vw + 0.75rem, 2.625rem);
-  font-weight: 800;
-}
-h3 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  font-stretch: 108%;
-  letter-spacing: -0.005em;
-}
-p {
+.sr-app p {
   margin: 0 0 1em;
 }
-a {
-  color: var(--primary-ink);
-  text-underline-offset: 3px;
-}
-a:hover {
-  color: var(--primary-ink);
+.sr-app a:not(.btn) {
+  color: var(--gold-ink);
 }
 code {
   font-family: var(--font-mono);
@@ -122,12 +70,6 @@ code {
   padding: 0.1em 0.35em;
   border-radius: 6px;
   overflow-wrap: anywhere;
-}
-
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 4px;
 }
 
 .sr-only {
@@ -178,166 +120,73 @@ code {
   max-width: 820px;
 }
 
-/* ---------- header ---------- */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-.header-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 64px;
-}
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--text);
-  font: 800 1.2rem/1 var(--font-head);
-  font-stretch: 118%;
-  min-height: 44px;
-}
-.logo:hover {
-  color: var(--text);
-}
-.logo-mark {
-  width: 36px;
-  height: 28px;
-  flex: none;
-}
-.logo-text {
-  display: grid;
-  gap: 3px;
-}
-.logo-by {
-  font: 600 0.6875rem/1 var(--font-body);
-  color: var(--muted);
-  letter-spacing: 0.01em;
-}
-.main-nav {
-  display: none;
-  gap: 4px;
-  margin-left: 8px;
-}
-.main-nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-weight: 500;
-  padding: 10px 12px;
-  border-radius: var(--r-sm);
-}
-.main-nav a:hover {
-  color: var(--text);
-  background: var(--surface-2);
-}
-.star-btn {
-  margin-left: auto;
-}
 .star-count {
   font-variant-numeric: tabular-nums;
   background: var(--surface-2);
+  color: var(--ink);
   border-radius: 999px;
   padding: 2px 8px;
   font-size: 0.8125rem;
 }
-@media (max-width: 479px) {
-  .star-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-}
-@media (min-width: 768px) {
-  .main-nav {
-    display: flex;
-  }
-}
 
-/* ---------- buttons ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 18px;
-  border-radius: var(--r-md);
-  border: 1.5px solid transparent;
-  font: 600 0.9375rem/1.2 var(--font-body);
-  text-decoration: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition:
-    background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-.btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
+/* ---------- buttons: the site's .btn, with SellReady's kinds mapped on ---------- */
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
 }
 .btn-lg {
-  min-height: 52px;
-  padding: 14px 24px;
+  min-height: 56px;
+  padding: 0 28px;
   font-size: 1rem;
 }
 .btn-sm {
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 42px;
+  padding: 0 16px;
   font-size: 0.875rem;
 }
+.btn .icon {
+  width: 18px;
+  height: 18px;
+}
 .btn-primary {
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--ink);
+  color: var(--bg);
+  --fill: rgba(212, 162, 76, 0.35);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
-  color: var(--on-primary);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--ink) 70%, transparent);
+  transform: translateY(-2px);
 }
 .btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
+  border-color: var(--ink);
+  color: var(--ink);
+  background: transparent;
+  --fill: var(--ink);
 }
 .btn-secondary:hover:not(:disabled) {
-  border-color: var(--primary-ink);
-  color: var(--text);
-}
-.btn-ghost {
-  background: transparent;
-  color: var(--text);
-  border-color: var(--border);
-}
-.btn-ghost:hover:not(:disabled) {
-  background: var(--surface-2);
-  color: var(--text);
+  color: var(--bg);
 }
 .btn-link {
   background: none;
   border: 0;
-  color: var(--primary-ink);
+  color: var(--gold-ink);
+  font: 600 0.95rem/1.2 var(--body);
   text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
   padding-inline: 4px;
   min-height: 44px;
+  cursor: pointer;
 }
 .btn-whatsapp {
   background: var(--wa);
   color: #ffffff;
+  --fill: rgba(255, 255, 255, 0.18);
 }
 .btn-whatsapp:hover {
-  background: var(--wa-hover);
   color: #ffffff;
+  transform: translateY(-2px);
 }
 .btn-row {
   display: flex;
@@ -363,7 +212,21 @@ code {
 
 /* ---------- hero ---------- */
 .hero {
-  padding: 40px 0 56px;
+  padding: clamp(20px, 5vw, 48px) 0 56px;
+}
+.hero .p-kick {
+  margin: 0 0 12px;
+  font: 600 0.78rem var(--body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.hero h1 {
+  font-size: clamp(2.3rem, 5.6vw + 0.4rem, 4.4rem);
+  margin: 0 0 0.4em;
+}
+.hero h1 em {
+  font-style: normal;
 }
 .hero-grid {
   display: grid;
@@ -403,8 +266,8 @@ code {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 16;
-  background: var(--primary);
-  color: #ffffff;
+  background: #060d20;
+  color: #f3f8ff;
   border: 10px solid #000000;
   border-radius: 34px;
   padding: 18px 20px 20px;
@@ -461,9 +324,9 @@ code {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #ffffff;
-  color: var(--primary);
-  font-weight: 800;
+  background: #d4a24c;
+  color: #060d20;
+  font-weight: 700;
   font-size: 0.8125rem;
 }
 .status-who {
@@ -478,9 +341,9 @@ code {
 .status-text {
   margin: auto 0 16px;
   font-size: clamp(1.75rem, 4vw + 0.75rem, 2.25rem);
-  font-weight: 850;
-  font-stretch: 122%;
-  line-height: 1.02;
+  font-family: var(--display);
+  font-weight: 500;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -505,7 +368,7 @@ code {
 }
 @media (min-width: 900px) {
   .hero {
-    padding: 72px 0 88px;
+    padding: 48px 0 88px;
   }
   .hero-grid {
     grid-template-columns: 1.25fr 1fr;
@@ -548,14 +411,14 @@ code {
   align-content: start;
   column-gap: 14px;
 }
-/* A short red bar, taken from the bars of the Business Play mark. */
+/* A short gold bar, the site's accent. */
 .gets li::before {
   content: "";
   grid-row: 1 / span 2;
   width: 22px;
-  height: 6px;
-  margin-top: 0.55em;
-  background: var(--primary);
+  height: 4px;
+  margin-top: 0.7em;
+  background: var(--gold);
 }
 .gets h3 {
   margin: 0 0 4px;
@@ -599,7 +462,7 @@ fieldset {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 700 1.25rem/1.3 var(--font-head);
+  font: 500 1.35rem/1.3 var(--font-head);
   margin-bottom: 20px;
   padding: 0;
 }
@@ -728,7 +591,7 @@ textarea:focus-visible {
 .chip input,
 .check input,
 .mode input {
-  accent-color: var(--primary);
+  accent-color: var(--gold);
   width: 18px;
   height: 18px;
   margin: 0;
@@ -865,7 +728,7 @@ textarea:focus-visible {
 .share-box {
   display: grid;
   gap: 10px;
-  border: 1.5px solid var(--primary);
+  border: 1.5px solid var(--gold);
   border-radius: var(--r-md);
   padding: 16px;
   background: var(--primary-soft);
@@ -884,7 +747,7 @@ textarea:focus-visible {
   .share-box.is-pulse { animation: none; }
 }
 .share-title {
-  font: 700 1.05rem/1.3 var(--font-head);
+  font: 500 1.15rem/1.3 var(--font-head);
   margin: 0;
 }
 .share-box p {
@@ -951,7 +814,7 @@ textarea:focus-visible {
 .output-status {
   font-size: 0.875rem;
   color: var(--muted);
-  border-left: 3px solid var(--primary);
+  border-left: 3px solid var(--gold);
   padding-left: 10px;
 }
 .output-status.is-error {
@@ -982,7 +845,7 @@ textarea:focus-visible {
 .prose blockquote {
   margin: 0 0 1em;
   padding: 10px 16px;
-  border-left: 3px solid var(--primary);
+  border-left: 3px solid var(--gold);
   background: var(--surface-2);
   border-radius: 0 var(--r-sm) var(--r-sm) 0;
 }
@@ -1129,26 +992,31 @@ textarea:focus-visible {
   margin-inline: auto;
 }
 .help-band {
-  background: var(--primary);
-  color: var(--on-primary);
+  position: relative;
+  background: #060d20;
+  color: #f3f8ff;
+}
+.help-band::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4a24c 20%, #d4a24c 80%, transparent);
 }
 .help-band h2 {
-  color: var(--on-primary);
+  color: #f3f8ff;
+}
+.help-band h2 em {
+  color: #d4a24c;
+  font-style: normal;
 }
 .help-inner p {
-  color: var(--on-primary) !important;
-  opacity: 0.95;
-}
-.help-band .btn-whatsapp {
-  background: #ffffff;
-  color: #0b0b0b;
-}
-.help-band .btn-whatsapp:hover {
-  background: #f2f2f2;
-  color: #0b0b0b;
+  color: #c9ceda !important;
 }
 .help-band :focus-visible {
-  outline-color: #ffffff;
+  outline-color: #d4a24c;
 }
 .help-inner {
   display: grid;
@@ -1166,24 +1034,24 @@ textarea:focus-visible {
   }
 }
 
-/* ---------- footer ---------- */
-.site-footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 0 40px;
-  font-size: 0.875rem;
+/* ---------- credit ---------- */
+.sr-credit {
+  padding: 36px 0 0;
+  font-size: 0.9rem;
   color: var(--muted);
 }
-.footer-row {
-  display: grid;
-  gap: 8px;
+.sr-credit .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  border-top: 1px solid var(--rule);
+  padding-top: 24px;
 }
-.footer-brand {
-  height: 32px;
-  width: auto;
-  margin-bottom: 6px;
-}
-.footer-row p {
+.sr-credit p {
   margin: 0;
+  max-width: 62ch;
 }
 
 /* ---------- toast ---------- */

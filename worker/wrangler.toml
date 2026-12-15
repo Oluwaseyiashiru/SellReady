@@ -15,7 +15,7 @@ fallthrough = true
 
 [vars]
 # Sites allowed to call this relay (comma separated).
-ALLOWED_ORIGINS = "https://oluwaseyiashiru.github.io,http://localhost:5173,http://localhost:4173"
+ALLOWED_ORIGINS = "https://oluwaseyiashiru.com,https://www.oluwaseyiashiru.com,https://oluwaseyiashiru.github.io,http://localhost:5173,http://localhost:4173"
 # Gemini models to try, in order. All have a free tier.
 GEMINI_MODELS = "gemini-3.5-flash,gemini-3.1-flash-lite"
 # Free packs for everyone together per day (UTC), and per visitor per day.
