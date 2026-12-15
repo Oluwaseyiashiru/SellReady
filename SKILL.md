@@ -1,9 +1,9 @@
 ---
 name: sellready
-description: "Turns what a business already has (a website link, a product flyer or photo, a PDF, or a short brief) into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM and follow-up scripts, and a 7 or 14 day posting plan, fitted to the brand's niche and platforms. Use whenever someone says 'what should I post', 'write posts for my business', 'help me sell this', 'give me captions', 'marketing for my product', 'I have a flyer, make content', 'content plan', 'WhatsApp status ideas', 'sales scripts', or shares a site, flyer or brief and wants words that sell. Output is copy to paste, not a lecture."
+description: "Turns what a business already has (a website link, a product flyer or photo, a PDF, or a short brief) into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM and follow-up scripts, and a 7 or 14 day posting plan, fitted to the brand's niche and platforms. Use whenever someone says 'what should I post', 'write posts for my business', 'help me sell this', 'give me captions', 'marketing for my product', 'I have a flyer, make content', 'content plan', 'WhatsApp status ideas', 'sales scripts', or shares a site, flyer or brief and wants words that sell. Also use it when someone says their posts aren't working ('people view but nobody buys', 'no comments', 'no followers'): it names the likely cause and rewrites the posts. Output is copy to paste, not a lecture."
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Business Play Limited"
 ---
 
@@ -57,6 +57,8 @@ Build these four things before writing any post. They are the spine of the pack:
 3. **The belief:** what the brand stands for, in a line the owner could say out loud.
 4. **The next step:** the single easiest action a buyer can take (DM a word, tap a link, reply to status, call, visit). Every post ends by pointing here.
 
+Then one more line, **the promise:** what people keep getting if they follow the brand, in one sentence. It goes in the bio and in every follow line, word for word, so people learn it.
+
 ## Step 5: Write the pack
 
 Use the exact structure in `templates/content-pack.md`. Platform rules (length, tone, hashtags, links, formatting) are in `references/platforms.md`. Read the sections for the platforms you are writing for.
@@ -64,7 +66,10 @@ Use the exact structure in `templates/content-pack.md`. Platform rules (length, 
 Rules for every piece:
 
 - **Lead with the buyer, not the brand.** The first line is about their problem, their wish, or something they will recognise.
+- **Write to one person.** Picture one buyer in one moment and talk to them as "you". Never "everyone who" or "all our customers".
 - **One idea per post.** One hook, one point, one next step.
+- **One aim per post.** Each post aims for one response and is built for it: a **comment** (take a side and ask where they stand), a **save** (a small win or steps they'll want again), a **share** (a moment readers have lived, in their words), a **follow** (the promise), or a **sale** (one offer, one next step). Label the aim in the plan, and cover every aim at least once a week.
+- **Results win clients.** Posts aimed at a sale lean on real results the owner gave (before and after, numbers, reviews), not on claims about quality. Where proof is missing, use a placeholder.
 - **Specific beats clever.** Real numbers, real names of products, real places, real times. Replace "quality service" with what the service actually does.
 - **Show the after.** Describe what life looks like once the problem is gone ("sell the destination, not the plane").
 - **Pair every loss with a fix.** If a line names what waiting costs, the same post names the step that stops the loss.
@@ -79,6 +84,7 @@ Run the checklist in `references/truth-rules.md`. Fix anything that fails. The m
 - Every number, price, date, result, testimonial and guarantee traces to the owner's material. If not, it becomes a placeholder or comes out.
 - No fake urgency: deadlines and limited spaces only when real.
 - Testimonials and customer names only when the owner says they have permission.
+- Each post has one aim, and its shape fits that aim. The bio and follow lines make the same single promise.
 - Health, money, legal and education claims stay modest and true.
 - Read three posts aloud in your head. If one sounds like an ad agency or a chatbot, rewrite it plainly.
 
@@ -89,6 +95,10 @@ Deliver the pack in chat (or as a document if the user asks, or if it runs past 
 1. **Fill these first:** the list of placeholders, if any.
 2. **Post today:** the single post to start with and why, in one line.
 3. **One offer:** "Want 7 more days, or a version for [platform they didn't pick]?"
+
+## Fix-it mode
+
+When the owner says their posts aren't working, don't write a full pack first. Open `references/fix-it.md`, match what they see (no views, no comments, no saves, no buyers and so on) to the likely cause, and hand back the short fix it describes: the cause in a line, the fix in a line, and rewritten posts. Offer the full pack after.
 
 ## Variations users ask for
 

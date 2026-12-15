@@ -13,15 +13,16 @@ Use this structure for the output. Keep the headings. Drop a section only if the
 - **What we fight:** [enemy line]
 - **What we believe:** [belief line]
 - **Next step in every post:** [exact action]
+- **Bio and follow line:** [the one promise of what followers keep getting]
 
 ## Posting plan
-| Day | Platform | Post | Job |
-|---|---|---|---|
-| 1 | [platform] | [post #] | [problem / proof / teach / offer / conversation / behind the scenes] |
+| Day | Platform | Post | Job | Aim |
+|---|---|---|---|---|
+| 1 | [platform] | [post #] | [problem / proof / teach / offer / conversation / behind the scenes] | [comment / save / share / follow / sale] |
 ...
 
 ## Posts
-### Post 1: [platform], [job]
+### Post 1: [platform], [job], aims for a [comment / save / share / follow / sale]
 [ready-to-paste copy, including line breaks, emojis if fitting, hashtags if fitting, next step]
 *Visual:* [what photo, graphic or clip to use, in one line]
 
@@ -73,3 +74,5 @@ Use this structure for the output. Keep the headings. Drop a section only if the
 | 7-day (default) | 7–10 | 2 | 10 | 2 | 4 | 15–20 lines |
 | 14-day | 14–20 | 4 | 15 | 4 | 4 | 25–40 lines |
 | Quick ("just captions") | 3 per platform | 0–1 | 3 | 0–1 | 1 | none |
+
+Across a 7-day plan, every aim appears at least once. Sale posts follow the "no more than 2 hard-sell posts in a row" rule.

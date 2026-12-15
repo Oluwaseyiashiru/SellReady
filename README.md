@@ -18,8 +18,8 @@ Built by Business Play Limited, Abuja, the team behind BusinessSense.
 Share a link, a flyer photo, a PDF or a few lines about what you sell. SellReady hands back:
 
 - **Your Brand Card:** a one-screen summary of what you sell, who buys and what they need to see, for you to correct
-- **Your core lines:** an offer line, the problem you fight, what you stand for, and one clear next step
-- **A posting plan:** 7 or 14 days, mixed so you're not selling hard every day
+- **Your core lines:** an offer line, the problem you fight, what you stand for, one clear next step, and the one promise for your bio
+- **A posting plan:** 7 or 14 days, mixed so you're not selling hard every day, with each post aimed at one response: a comment, save, share, follow or sale
 - **Ready posts** for each platform you use, with a note on the picture or clip to pair with each
 - **Short video scripts** for Reels, TikTok and Shorts: what to say and what to show, second by second
 - **WhatsApp status lines:** one line each, each ending with a reply prompt
@@ -27,6 +27,8 @@ Share a link, a flyer photo, a PDF or a few lines about what you sell. SellReady
 - **Messages to send:** to past buyers, when someone asks the price, follow-ups, and a review and referral ask
 - **A statement bank:** standalone lines you can post any day
 - **Fill these first:** anything the skill couldn't find (a price, a number, a date) is left as a clear placeholder. It never makes them up.
+
+**Posts not working?** Tell SellReady what you see, like "people view but nobody buys" or "no one comments". It names the likely cause and rewrites your posts to fix it.
 
 ## Why it works
 
