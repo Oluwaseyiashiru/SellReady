@@ -75,7 +75,8 @@ export function makeSystemPrompt(f: SkillFiles): string {
     "# REFERENCE: TRUTH RULES",
     f.truthRules,
     "# REFERENCE: HOOKS BY AIM",
-    f.hooksByAim,
+    // The aim map and truth limits only; the fill-in lines stay in the skill so the free route stays quick.
+    f.hooksByAim.split(/\n## The hooks\n/)[0].trim(),
     "# REFERENCE: PLATFORMS",
     f.platforms,
     "# REFERENCE: HOOKS AND FORMULAS",
