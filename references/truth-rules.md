@@ -10,6 +10,8 @@ Persuasion that depends on something false stops working the first time a buyer 
 - Reviews, testimonials, customer names, quotes, screenshots
 - What customers said, did or felt ("a client just told me", "my customers love it", "sold out yesterday")
 - Qualities the owner didn't claim ("freshly fried", "still hot", "the best in town", "always on time")
+- Promises of what followers get that the owner didn't offer ("menu updates", "weekly deals", "free tips", "new arrivals every week"), in a bio, follow line or post
+- Guesses about the buyer: what a past buyer ordered, why, or what happened since ("hope your party went well", "enjoying your new shoes?"). Use only what the owner gave, or `[WHAT THEY ORDERED]`
 - Deadlines, slots left, orders left, stock levels, "today only", "last chance"
 - Guarantees, refund terms, delivery times
 - Awards, certifications, registrations, partnerships, media mentions
@@ -50,6 +52,8 @@ When the business is in one of these areas, add one line at the end of the pack:
 
 - [ ] Every price, number, date, result and review traces to the owner's material, or is a visible placeholder
 - [ ] Every product, customer reaction, quality claim and "slots left" line traces to the owner's material, or is a visible placeholder or cut
+- [ ] The bio and follow line promise only what the owner sells or said they post; messages guess nothing about the buyer
+- [ ] Read every line once more: anything the owner didn't give is cut or a placeholder
 - [ ] The Brand Card at the top matches what the owner gave; conflicts are listed, not guessed
 - [ ] Each post has one idea, one hook and one next step
 - [ ] The next step is the same easy action across the pack, or a deliberate variation of it

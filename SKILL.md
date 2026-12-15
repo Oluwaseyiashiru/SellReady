@@ -3,7 +3,7 @@ name: sellready
 description: "Turns what a business already has (a website link, a product flyer or photo, a PDF, or a short brief) into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM and follow-up scripts, and a 7 or 14 day posting plan, fitted to the brand's niche and platforms. Use whenever someone says 'what should I post', 'write posts for my business', 'help me sell this', 'give me captions', 'marketing for my product', 'I have a flyer, make content', 'content plan', 'WhatsApp status ideas', 'sales scripts', or shares a site, flyer or brief and wants words that sell. Also use it when someone says their posts aren't working ('people view but nobody buys', 'no comments', 'no followers'): it names the likely cause and rewrites the posts. Output is copy to paste, not a lecture."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Business Play Limited"
 ---
 
@@ -57,7 +57,7 @@ Build these four things before writing any post. They are the spine of the pack:
 3. **The belief:** what the brand stands for, in a line the owner could say out loud.
 4. **The next step:** the single easiest action a buyer can take (DM a word, tap a link, reply to status, call, visit). Every post ends by pointing here.
 
-Then one more line, **the promise:** what people keep getting if they follow the brand, in one sentence. It goes in the bio and in every follow line, word for word, so people learn it.
+Then one more line, **the promise:** what people keep getting if they follow the brand, in one sentence, built only from what the owner sells and says they post. It goes in the bio and in every follow line, word for word, so people learn it.
 
 ## Step 5: Write the pack
 
