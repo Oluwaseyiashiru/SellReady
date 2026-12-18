@@ -3,7 +3,7 @@ name: sellready
 description: "Turns what a business already has (a website link, a product flyer or photo, a PDF, or a short brief) into a ready-to-post sales content pack: posts, captions, hooks, short video scripts, polls, WhatsApp status lines, DM and follow-up scripts, and a 7 or 14 day posting plan, fitted to the brand's niche and platforms. Use whenever someone says 'what should I post', 'write posts for my business', 'help me sell this', 'give me captions', 'marketing for my product', 'I have a flyer, make content', 'content plan', 'WhatsApp status ideas', 'sales scripts', or shares a site, flyer or brief and wants words that sell. Also use it when someone says their posts aren't working ('people view but nobody buys', 'no comments', 'no followers'): it names the likely cause and rewrites the posts. Output is copy to paste, not a lecture."
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Business Play Limited"
 ---
 
@@ -50,12 +50,13 @@ Open `references/psychology.md`. Pick 4 to 6 principles that fit this offer and 
 
 Then open `references/hooks-and-formulas.md` for hook formulas, caption shapes, offer statements, poll rules and script shapes. For more hook types, matched to each post's aim and with the truth limits for result, case study, experiment and prediction hooks, open `references/hooks-by-aim.md`.
 
-Build these four things before writing any post. They are the spine of the pack:
+Build these five things before writing any post. They are the spine of the pack:
 
 1. **Offer line:** one sentence with the outcome, who it is for, the time frame if real, and the low effort or risk if real. Use the value equation in `hooks-and-formulas.md`.
 2. **The enemy:** the specific frustration the buyer is tired of (not a competitor). One line.
 3. **The belief:** what the brand stands for, in a line the owner could say out loud.
-4. **The next step:** the single easiest action a buyer can take (DM a word, tap a link, reply to status, call, visit). Every post ends by pointing here.
+4. **The feeling:** what the buyer feels once the problem is gone, in their words. Nobody wakes up wanting a candle or a mattress. They want to relax after a long day, or to sleep through the night. Find the feeling with the ladder in `hooks-and-formulas.md` (feature, then the moment it changes, then the feeling). Every sale post names this feeling, not the feature.
+5. **The next step:** the single easiest action a buyer can take (DM a word, tap a link, reply to status, call, visit). Every post ends by pointing here.
 
 Then one more line, **the promise:** what people keep getting if they follow the brand, in one sentence, built only from what the owner sells and says they post. It goes in the bio and in every follow line, word for word, so people learn it.
 
@@ -67,12 +68,15 @@ Rules for every piece:
 
 - **Lead with the buyer, not the brand.** The first line is about their problem, their wish, or something they will recognise.
 - **Write to one person.** Picture one buyer in one moment and talk to them as "you". Never "everyone who" or "all our customers".
+- **Open on "you".** The first line of every post, script and message starts with the reader and what they get, never with "we", "our", "I" or "I'd like to share". "Today I'd like to share three tips" becomes "Today you're going to get three tips you can use tonight".
 - **One idea per post.** One hook, one point, one next step.
 - **One aim per post.** Each post aims for one response and is built for it: a **comment** (take a side and ask where they stand), a **save** (a small win or steps they'll want again), a **share** (a moment readers have lived, in their words), a **follow** (the promise), or a **sale** (one offer, one next step). Label the aim in the plan, and cover every aim at least once a week.
 - **Sound like this owner.** Use the Brand Card's "Only us" line (their phrase, habit or story) in at least two posts, so the page couldn't belong to anyone else. Never invent one.
 - **Results win clients.** Posts aimed at a sale lean on real results the owner gave (before and after, numbers, reviews), not on claims about quality. Where proof is missing, use a placeholder.
 - **Specific beats clever.** Real numbers, real names of products, real places, real times. Replace "quality service" with what the service actually does.
-- **Show the after.** Describe what life looks like once the problem is gone ("sell the destination, not the plane").
+- **Show the after, and the feeling in it.** Describe what life looks like once the problem is gone ("sell the destination, not the plane"), and name how that feels. Sell the feeling, not the product: "long-lasting lipstick" is a feature; "Kiss, eat, repeat. Your lipstick stays." is the moment and the feeling.
+- **Stories need a moment.** A story post starts in the middle of the moment, says what was at stake, turns on one change, and keeps one exact detail (a time, a sound, what the hands did). End on one line someone could repeat tomorrow. Shapes are in `hooks-and-formulas.md`.
+- **Videos keep moving.** Something changes every few seconds (angle, card, cut). Ask the viewer a question early and answer it before the ask. The viewer is the hero; the brand is the guide who helps them win.
 - **Pair every loss with a fix.** If a line names what waiting costs, the same post names the step that stops the loss.
 - **Polls ask about the reader's own habits**, never quiz them, and every option is 25 characters or fewer.
 - **Mix the week.** Across the plan, rotate: problem posts, proof posts, teach-one-thing posts, offer posts, behind-the-scenes posts, and conversation posts (polls, questions). No more than 2 hard-sell posts in a row.
@@ -86,6 +90,10 @@ Run the checklist in `references/truth-rules.md`. Fix anything that fails. The m
 - No fake urgency: deadlines and limited spaces only when real.
 - Testimonials and customer names only when the owner says they have permission.
 - Each post has one aim, and its shape fits that aim. The bio and follow lines make the same single promise.
+- The "you" test: no first line opens with "we", "our", "I" or "I'd like to share". Each one says what the reader gets.
+- The feeling test: every sale post names how the buyer feels once the problem is gone, not only the feature.
+- The 5-second test: a stranger who sees only the offer line, bio or cover for 5 seconds can say what it is, who it is for and what to do next. If not, make it plainer.
+- Sale posts carry a real number (price, result, time) or its placeholder. Share posts carry a story or a moment, not a list of features.
 - Health, money, legal and education claims stay modest and true.
 - Read three posts aloud in your head. If one sounds like an ad agency or a chatbot, rewrite it plainly.
 

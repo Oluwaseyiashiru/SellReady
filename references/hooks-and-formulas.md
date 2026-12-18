@@ -18,7 +18,7 @@ Examples (shapes, not facts):
 - "Birthday cake at your door by 4 PM the same day, ordered in two WhatsApp messages."
 - "Your first 10 paying customers in 6 weeks, using the phone and contacts you already have."
 
-## The four-part spine
+## The five-part spine
 
 Write these before any post. Every post uses at least one.
 
@@ -27,7 +27,24 @@ Write these before any post. Every post uses at least one.
 | Offer line | What do they get? | see above |
 | Enemy | What frustration are they tired of? | "Posting every day and hearing nothing back." |
 | Belief | What does the brand stand for? | "Good food shouldn't need a booking two weeks ahead." |
+| Feeling | How do they feel once the problem is gone? | "Sleeping through the night without checking the clock." |
 | Next step | What's the easiest action? | "Reply CAKE and I'll send today's options." |
+
+## Feature to moment to feeling (the ladder)
+
+People buy the feeling, not the product. Climb three steps from what the owner sells:
+
+| Feature (what it is) | Moment (where it shows up in the buyer's day) | Feeling (what they get to feel) |
+|---|---|---|
+| Long-lasting lipstick | Kissing, eating, the third cup of coffee | "Kiss, eat, repeat. Your lipstick stays." No checking the mirror. |
+| Scented candle | Home after a long day | Your shoulders drop the moment you light it. |
+| Good mattress | 3 AM, still awake | You wake up before the alarm and feel rested. |
+
+Write sale posts from the third column and keep the feature as the proof. Use only features the owner gave; the moment and feeling describe the buyer's day, never a result the owner can't back.
+
+**Open on "you".** The first words are the reader and what they get. "We are excited to share our new menu" becomes "You can now order your lunch before 10 and have it at your desk by 1." "Today I'd like to share" becomes "Today you're going to get".
+
+**The 5-second test.** Show the offer line, bio or cover to someone for 5 seconds. They should be able to say what it is, who it's for and what to do next. If they can't, cut words until they can.
 
 ## Hook formulas (first line of any post or video)
 
@@ -72,6 +89,13 @@ Pick hooks that fit the niche playbook. Rotate types through the week.
 **Hook, Value, Ask (HVA)**: a strong first line, one useful thing, one small ask. Good for most daily posts.
 
 **Story shape**: moment of trouble, the turning point, the result, what it means for the reader, next step.
+- Start in the middle of the moment ("The cake was on the table and the candles wouldn't light."), not with background.
+- Say what was at stake: what would be lost if it went wrong.
+- One turning point: the change, and who or what caused it.
+- One exact detail: a time, a sound, a smell, what the hands did. One detail beats five adjectives.
+- Let the feeling move: worried, then relieved; stuck, then free. Name the feeling at the end.
+- End on one line someone could repeat to a friend tomorrow.
+- Use only stories the owner gave. A customer's story needs their permission.
 
 **Damaging admission**: "[Honest limitation], but [the strength it creates]. [Next step]."
 
@@ -110,6 +134,14 @@ ASK (30-40s)  SAY: [next step]           SHOW: [text: KEYWORD or link]
 ON-SCREEN TEXT: [5-8 words that work with sound off]
 CAPTION: [1-3 lines + next step]
 ```
+
+Keep them watching:
+- The hook opens on "you" and what they get, or drops them into the middle of a moment.
+- Something changes every few seconds: the camera angle, a text card, a cut, a new speaker.
+- Mix line lengths. A short line, a longer one, then a short one again.
+- Ask one question early (out loud or on screen) and answer it before the ask, so they stay to hear it.
+- Give a small payoff by the middle (one tip, one reveal), then the bigger one.
+- The viewer is the hero with the problem; the brand is the guide who helps. End on how they'll feel.
 
 ## Conversation scripts
 

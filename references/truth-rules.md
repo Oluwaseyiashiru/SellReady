@@ -56,6 +56,10 @@ When the business is in one of these areas, add one line at the end of the pack:
 - [ ] Read every line once more: anything the owner didn't give is cut or a placeholder
 - [ ] The Brand Card at the top matches what the owner gave; conflicts are listed, not guessed
 - [ ] Each post has one idea, one hook and one next step
+- [ ] No first line opens with "we", "our", "I" or "I'd like to share"; each says what the reader gets
+- [ ] Every sale post names the feeling the buyer gets, not only the feature
+- [ ] The offer line, bio and cover pass the 5-second test: what it is, who it's for, what to do next
+- [ ] Sale posts carry a real number or its placeholder; share posts carry a story or moment
 - [ ] The next step is the same easy action across the pack, or a deliberate variation of it
 - [ ] Every loss line has a fix in the same post
 - [ ] Deadlines and scarcity are real and give a reason

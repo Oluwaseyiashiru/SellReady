@@ -12,6 +12,7 @@ Use this structure for the output. Keep the headings. Drop a section only if the
 - **Offer:** [offer line]
 - **What we fight:** [enemy line]
 - **What we believe:** [belief line]
+- **The feeling we sell:** [how the buyer feels once the problem is gone, in their words]
 - **Next step in every post:** [exact action]
 - **Bio and follow line:** [the one promise of what followers keep getting]
 
